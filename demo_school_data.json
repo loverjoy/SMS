@@ -1,0 +1,1412 @@
+{
+  "students": {
+    "STU20260001": {
+      "student_id": "STU20260001",
+      "name": "John Doe",
+      "date_of_birth": "2018-05-15",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mr. Doe",
+      "parent_contact": "0244000001",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260002": {
+      "student_id": "STU20260002",
+      "name": "Mary Smith",
+      "date_of_birth": "2018-06-20",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mrs. Smith",
+      "parent_contact": "0244000002",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260003": {
+      "student_id": "STU20260003",
+      "name": "Peter Johnson",
+      "date_of_birth": "2018-07-10",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mr. Johnson",
+      "parent_contact": "0244000003",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260004": {
+      "student_id": "STU20260004",
+      "name": "Grace Brown",
+      "date_of_birth": "2018-08-05",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mrs. Brown",
+      "parent_contact": "0244000004",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260005": {
+      "student_id": "STU20260005",
+      "name": "Michael Wilson",
+      "date_of_birth": "2017-03-12",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mr. Wilson",
+      "parent_contact": "0244000005",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260006": {
+      "student_id": "STU20260006",
+      "name": "Sarah Taylor",
+      "date_of_birth": "2017-04-18",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mrs. Taylor",
+      "parent_contact": "0244000006",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260007": {
+      "student_id": "STU20260007",
+      "name": "David Anderson",
+      "date_of_birth": "2017-05-22",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "B",
+      "parent_name": "Mr. Anderson",
+      "parent_contact": "0244000007",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260008": {
+      "student_id": "STU20260008",
+      "name": "Emily Thomas",
+      "date_of_birth": "2017-06-30",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "C",
+      "parent_name": "Mrs. Thomas",
+      "parent_contact": "0244000008",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260009": {
+      "student_id": "STU20260009",
+      "name": "James Martin",
+      "date_of_birth": "2013-01-15",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mr. Martin",
+      "parent_contact": "0244000009",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260010": {
+      "student_id": "STU20260010",
+      "name": "Patricia Garcia",
+      "date_of_birth": "2013-02-20",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mrs. Garcia",
+      "parent_contact": "0244000010",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260011": {
+      "student_id": "STU20260011",
+      "name": "Robert Martinez",
+      "date_of_birth": "2013-03-25",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "B",
+      "parent_name": "Mr. Martinez",
+      "parent_contact": "0244000011",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260012": {
+      "student_id": "STU20260012",
+      "name": "Linda Robinson",
+      "date_of_birth": "2013-04-10",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "C",
+      "parent_name": "Mrs. Robinson",
+      "parent_contact": "0244000012",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260013": {
+      "student_id": "STU20260013",
+      "name": "William Clark",
+      "date_of_birth": "2012-05-15",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mr. Clark",
+      "parent_contact": "0244000013",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260014": {
+      "student_id": "STU20260014",
+      "name": "Elizabeth Rodriguez",
+      "date_of_birth": "2012-06-20",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mrs. Rodriguez",
+      "parent_contact": "0244000014",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260015": {
+      "student_id": "STU20260015",
+      "name": "Charles Lewis",
+      "date_of_birth": "2012-07-25",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "B",
+      "parent_name": "Mr. Lewis",
+      "parent_contact": "0244000015",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260016": {
+      "student_id": "STU20260016",
+      "name": "Barbara Lee",
+      "date_of_birth": "2012-08-30",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "C",
+      "parent_name": "Mrs. Lee",
+      "parent_contact": "0244000016",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260017": {
+      "student_id": "STU20260017",
+      "name": "Joseph Walker",
+      "date_of_birth": "2010-09-05",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mr. Walker",
+      "parent_contact": "0244000017",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260018": {
+      "student_id": "STU20260018",
+      "name": "Susan Hall",
+      "date_of_birth": "2010-10-10",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mrs. Hall",
+      "parent_contact": "0244000018",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260019": {
+      "student_id": "STU20260019",
+      "name": "Thomas Allen",
+      "date_of_birth": "2010-11-15",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "B",
+      "parent_name": "Mr. Allen",
+      "parent_contact": "0244000019",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260020": {
+      "student_id": "STU20260020",
+      "name": "Jessica Young",
+      "date_of_birth": "2010-12-20",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "C",
+      "parent_name": "Mrs. Young",
+      "parent_contact": "0244000020",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260021": {
+      "student_id": "STU20260021",
+      "name": "John Doe",
+      "date_of_birth": "2018-05-15",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mr. Doe",
+      "parent_contact": "0244000001",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260022": {
+      "student_id": "STU20260022",
+      "name": "Mary Smith",
+      "date_of_birth": "2018-06-20",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mrs. Smith",
+      "parent_contact": "0244000002",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260023": {
+      "student_id": "STU20260023",
+      "name": "Peter Johnson",
+      "date_of_birth": "2018-07-10",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mr. Johnson",
+      "parent_contact": "0244000003",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260024": {
+      "student_id": "STU20260024",
+      "name": "Grace Brown",
+      "date_of_birth": "2018-08-05",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mrs. Brown",
+      "parent_contact": "0244000004",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260025": {
+      "student_id": "STU20260025",
+      "name": "Michael Wilson",
+      "date_of_birth": "2017-03-12",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mr. Wilson",
+      "parent_contact": "0244000005",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260026": {
+      "student_id": "STU20260026",
+      "name": "Sarah Taylor",
+      "date_of_birth": "2017-04-18",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mrs. Taylor",
+      "parent_contact": "0244000006",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260027": {
+      "student_id": "STU20260027",
+      "name": "David Anderson",
+      "date_of_birth": "2017-05-22",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "B",
+      "parent_name": "Mr. Anderson",
+      "parent_contact": "0244000007",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260028": {
+      "student_id": "STU20260028",
+      "name": "Emily Thomas",
+      "date_of_birth": "2017-06-30",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "C",
+      "parent_name": "Mrs. Thomas",
+      "parent_contact": "0244000008",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260029": {
+      "student_id": "STU20260029",
+      "name": "James Martin",
+      "date_of_birth": "2013-01-15",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mr. Martin",
+      "parent_contact": "0244000009",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260030": {
+      "student_id": "STU20260030",
+      "name": "Patricia Garcia",
+      "date_of_birth": "2013-02-20",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mrs. Garcia",
+      "parent_contact": "0244000010",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260031": {
+      "student_id": "STU20260031",
+      "name": "Robert Martinez",
+      "date_of_birth": "2013-03-25",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "B",
+      "parent_name": "Mr. Martinez",
+      "parent_contact": "0244000011",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260032": {
+      "student_id": "STU20260032",
+      "name": "Linda Robinson",
+      "date_of_birth": "2013-04-10",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "C",
+      "parent_name": "Mrs. Robinson",
+      "parent_contact": "0244000012",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260033": {
+      "student_id": "STU20260033",
+      "name": "William Clark",
+      "date_of_birth": "2012-05-15",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mr. Clark",
+      "parent_contact": "0244000013",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260034": {
+      "student_id": "STU20260034",
+      "name": "Elizabeth Rodriguez",
+      "date_of_birth": "2012-06-20",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mrs. Rodriguez",
+      "parent_contact": "0244000014",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260035": {
+      "student_id": "STU20260035",
+      "name": "Charles Lewis",
+      "date_of_birth": "2012-07-25",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "B",
+      "parent_name": "Mr. Lewis",
+      "parent_contact": "0244000015",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260036": {
+      "student_id": "STU20260036",
+      "name": "Barbara Lee",
+      "date_of_birth": "2012-08-30",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "C",
+      "parent_name": "Mrs. Lee",
+      "parent_contact": "0244000016",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260037": {
+      "student_id": "STU20260037",
+      "name": "Joseph Walker",
+      "date_of_birth": "2010-09-05",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mr. Walker",
+      "parent_contact": "0244000017",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260038": {
+      "student_id": "STU20260038",
+      "name": "Susan Hall",
+      "date_of_birth": "2010-10-10",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mrs. Hall",
+      "parent_contact": "0244000018",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260039": {
+      "student_id": "STU20260039",
+      "name": "Thomas Allen",
+      "date_of_birth": "2010-11-15",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "B",
+      "parent_name": "Mr. Allen",
+      "parent_contact": "0244000019",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260040": {
+      "student_id": "STU20260040",
+      "name": "Jessica Young",
+      "date_of_birth": "2010-12-20",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "C",
+      "parent_name": "Mrs. Young",
+      "parent_contact": "0244000020",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260041": {
+      "student_id": "STU20260041",
+      "name": "John Doe",
+      "date_of_birth": "2018-05-15",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mr. Doe",
+      "parent_contact": "0244000001",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260042": {
+      "student_id": "STU20260042",
+      "name": "Mary Smith",
+      "date_of_birth": "2018-06-20",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "A",
+      "parent_name": "Mrs. Smith",
+      "parent_contact": "0244000002",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260043": {
+      "student_id": "STU20260043",
+      "name": "Peter Johnson",
+      "date_of_birth": "2018-07-10",
+      "gender": "Male",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mr. Johnson",
+      "parent_contact": "0244000003",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260044": {
+      "student_id": "STU20260044",
+      "name": "Grace Brown",
+      "date_of_birth": "2018-08-05",
+      "gender": "Female",
+      "class_level": "KG1",
+      "stream": "B",
+      "parent_name": "Mrs. Brown",
+      "parent_contact": "0244000004",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260045": {
+      "student_id": "STU20260045",
+      "name": "Michael Wilson",
+      "date_of_birth": "2017-03-12",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mr. Wilson",
+      "parent_contact": "0244000005",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260046": {
+      "student_id": "STU20260046",
+      "name": "Sarah Taylor",
+      "date_of_birth": "2017-04-18",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "A",
+      "parent_name": "Mrs. Taylor",
+      "parent_contact": "0244000006",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260047": {
+      "student_id": "STU20260047",
+      "name": "David Anderson",
+      "date_of_birth": "2017-05-22",
+      "gender": "Male",
+      "class_level": "Primary 1",
+      "stream": "B",
+      "parent_name": "Mr. Anderson",
+      "parent_contact": "0244000007",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260048": {
+      "student_id": "STU20260048",
+      "name": "Emily Thomas",
+      "date_of_birth": "2017-06-30",
+      "gender": "Female",
+      "class_level": "Primary 1",
+      "stream": "C",
+      "parent_name": "Mrs. Thomas",
+      "parent_contact": "0244000008",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260049": {
+      "student_id": "STU20260049",
+      "name": "James Martin",
+      "date_of_birth": "2013-01-15",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mr. Martin",
+      "parent_contact": "0244000009",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260050": {
+      "student_id": "STU20260050",
+      "name": "Patricia Garcia",
+      "date_of_birth": "2013-02-20",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "A",
+      "parent_name": "Mrs. Garcia",
+      "parent_contact": "0244000010",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260051": {
+      "student_id": "STU20260051",
+      "name": "Robert Martinez",
+      "date_of_birth": "2013-03-25",
+      "gender": "Male",
+      "class_level": "Primary 6",
+      "stream": "B",
+      "parent_name": "Mr. Martinez",
+      "parent_contact": "0244000011",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260052": {
+      "student_id": "STU20260052",
+      "name": "Linda Robinson",
+      "date_of_birth": "2013-04-10",
+      "gender": "Female",
+      "class_level": "Primary 6",
+      "stream": "C",
+      "parent_name": "Mrs. Robinson",
+      "parent_contact": "0244000012",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260053": {
+      "student_id": "STU20260053",
+      "name": "William Clark",
+      "date_of_birth": "2012-05-15",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mr. Clark",
+      "parent_contact": "0244000013",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260054": {
+      "student_id": "STU20260054",
+      "name": "Elizabeth Rodriguez",
+      "date_of_birth": "2012-06-20",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "A",
+      "parent_name": "Mrs. Rodriguez",
+      "parent_contact": "0244000014",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260055": {
+      "student_id": "STU20260055",
+      "name": "Charles Lewis",
+      "date_of_birth": "2012-07-25",
+      "gender": "Male",
+      "class_level": "JHS 1",
+      "stream": "B",
+      "parent_name": "Mr. Lewis",
+      "parent_contact": "0244000015",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260056": {
+      "student_id": "STU20260056",
+      "name": "Barbara Lee",
+      "date_of_birth": "2012-08-30",
+      "gender": "Female",
+      "class_level": "JHS 1",
+      "stream": "C",
+      "parent_name": "Mrs. Lee",
+      "parent_contact": "0244000016",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260057": {
+      "student_id": "STU20260057",
+      "name": "Joseph Walker",
+      "date_of_birth": "2010-09-05",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mr. Walker",
+      "parent_contact": "0244000017",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260058": {
+      "student_id": "STU20260058",
+      "name": "Susan Hall",
+      "date_of_birth": "2010-10-10",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "A",
+      "parent_name": "Mrs. Hall",
+      "parent_contact": "0244000018",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260059": {
+      "student_id": "STU20260059",
+      "name": "Thomas Allen",
+      "date_of_birth": "2010-11-15",
+      "gender": "Male",
+      "class_level": "JHS 3",
+      "stream": "B",
+      "parent_name": "Mr. Allen",
+      "parent_contact": "0244000019",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    },
+    "STU20260060": {
+      "student_id": "STU20260060",
+      "name": "Jessica Young",
+      "date_of_birth": "2010-12-20",
+      "gender": "Female",
+      "class_level": "JHS 3",
+      "stream": "C",
+      "parent_name": "Mrs. Young",
+      "parent_contact": "0244000020",
+      "enrollment_date": "2026-05-26",
+      "status": "Active"
+    }
+  },
+  "teachers": {
+    "TCH0001": {
+      "teacher_id": "TCH0001",
+      "name": "Kwame Mensah",
+      "subject": "Mathematics",
+      "phone": "0244123456",
+      "email": "kwame@email.com",
+      "qualification": "B.Ed",
+      "status": "Active",
+      "assigned_classes": [
+        "JHS 1 - Stream A"
+      ]
+    },
+    "TCH0002": {
+      "teacher_id": "TCH0002",
+      "name": "Akosua Osei",
+      "subject": "English Language",
+      "phone": "0244234567",
+      "email": "akosua@email.com",
+      "qualification": "M.A",
+      "status": "Active",
+      "assigned_classes": [
+        "JHS 1 - Stream A"
+      ]
+    },
+    "TCH0003": {
+      "teacher_id": "TCH0003",
+      "name": "Kofi Asante",
+      "subject": "Integrated Science",
+      "phone": "0244345678",
+      "email": "kofi@email.com",
+      "qualification": "B.Sc",
+      "status": "Active",
+      "assigned_classes": [
+        "Primary 6 - Stream B"
+      ]
+    },
+    "TCH0004": {
+      "teacher_id": "TCH0004",
+      "name": "Ama Darko",
+      "subject": "Social Studies",
+      "phone": "0244456789",
+      "email": "ama@email.com",
+      "qualification": "B.A",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0005": {
+      "teacher_id": "TCH0005",
+      "name": "Yaw Boateng",
+      "subject": "ICT",
+      "phone": "0244567890",
+      "email": "yaw@email.com",
+      "qualification": "B.Tech",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0006": {
+      "teacher_id": "TCH0006",
+      "name": "Kwame Mensah",
+      "subject": "Mathematics",
+      "phone": "0244123456",
+      "email": "kwame@email.com",
+      "qualification": "B.Ed",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0007": {
+      "teacher_id": "TCH0007",
+      "name": "Akosua Osei",
+      "subject": "English Language",
+      "phone": "0244234567",
+      "email": "akosua@email.com",
+      "qualification": "M.A",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0008": {
+      "teacher_id": "TCH0008",
+      "name": "Kofi Asante",
+      "subject": "Integrated Science",
+      "phone": "0244345678",
+      "email": "kofi@email.com",
+      "qualification": "B.Sc",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0009": {
+      "teacher_id": "TCH0009",
+      "name": "Ama Darko",
+      "subject": "Social Studies",
+      "phone": "0244456789",
+      "email": "ama@email.com",
+      "qualification": "B.A",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0010": {
+      "teacher_id": "TCH0010",
+      "name": "Yaw Boateng",
+      "subject": "ICT",
+      "phone": "0244567890",
+      "email": "yaw@email.com",
+      "qualification": "B.Tech",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0011": {
+      "teacher_id": "TCH0011",
+      "name": "Kwame Mensah",
+      "subject": "Mathematics",
+      "phone": "0244123456",
+      "email": "kwame@email.com",
+      "qualification": "B.Ed",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0012": {
+      "teacher_id": "TCH0012",
+      "name": "Akosua Osei",
+      "subject": "English Language",
+      "phone": "0244234567",
+      "email": "akosua@email.com",
+      "qualification": "M.A",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0013": {
+      "teacher_id": "TCH0013",
+      "name": "Kofi Asante",
+      "subject": "Integrated Science",
+      "phone": "0244345678",
+      "email": "kofi@email.com",
+      "qualification": "B.Sc",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0014": {
+      "teacher_id": "TCH0014",
+      "name": "Ama Darko",
+      "subject": "Social Studies",
+      "phone": "0244456789",
+      "email": "ama@email.com",
+      "qualification": "B.A",
+      "status": "Active",
+      "assigned_classes": []
+    },
+    "TCH0015": {
+      "teacher_id": "TCH0015",
+      "name": "Yaw Boateng",
+      "subject": "ICT",
+      "phone": "0244567890",
+      "email": "yaw@email.com",
+      "qualification": "B.Tech",
+      "status": "Active",
+      "assigned_classes": []
+    }
+  },
+  "subjects": {
+    "MATH": {
+      "subject_code": "MATH",
+      "name": "Mathematics",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "ENG": {
+      "subject_code": "ENG",
+      "name": "English Language",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "SCI": {
+      "subject_code": "SCI",
+      "name": "Integrated Science",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "SOC": {
+      "subject_code": "SOC",
+      "name": "Social Studies",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "TWI": {
+      "subject_code": "TWI",
+      "name": "Twi (Local Language)",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "RME": {
+      "subject_code": "RME",
+      "name": "Religious & Moral Education",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "ICT": {
+      "subject_code": "ICT",
+      "name": "ICT",
+      "class_levels": [
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "CC": {
+      "subject_code": "CC",
+      "name": "Creative Arts",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "PE": {
+      "subject_code": "PE",
+      "name": "Physical Education",
+      "class_levels": [
+        "KG1",
+        "KG2",
+        "Primary 1",
+        "Primary 2",
+        "Primary 3",
+        "Primary 4",
+        "Primary 5",
+        "Primary 6",
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "BDT": {
+      "subject_code": "BDT",
+      "name": "Basic Design & Technology",
+      "class_levels": [
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    },
+    "HOME": {
+      "subject_code": "HOME",
+      "name": "Home Economics",
+      "class_levels": [
+        "JHS 1",
+        "JHS 2",
+        "JHS 3"
+      ]
+    }
+  },
+  "assessments": {
+    "ASM000001": {
+      "assessment_id": "ASM000001",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000002": {
+      "assessment_id": "ASM000002",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000003": {
+      "assessment_id": "ASM000003",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000004": {
+      "assessment_id": "ASM000004",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000005": {
+      "assessment_id": "ASM000005",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000006": {
+      "assessment_id": "ASM000006",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000007": {
+      "assessment_id": "ASM000007",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000008": {
+      "assessment_id": "ASM000008",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000009": {
+      "assessment_id": "ASM000009",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000010": {
+      "assessment_id": "ASM000010",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000011": {
+      "assessment_id": "ASM000011",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000012": {
+      "assessment_id": "ASM000012",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000013": {
+      "assessment_id": "ASM000013",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000014": {
+      "assessment_id": "ASM000014",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000015": {
+      "assessment_id": "ASM000015",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000016": {
+      "assessment_id": "ASM000016",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000017": {
+      "assessment_id": "ASM000017",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000018": {
+      "assessment_id": "ASM000018",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000019": {
+      "assessment_id": "ASM000019",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000020": {
+      "assessment_id": "ASM000020",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000021": {
+      "assessment_id": "ASM000021",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000022": {
+      "assessment_id": "ASM000022",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000023": {
+      "assessment_id": "ASM000023",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000024": {
+      "assessment_id": "ASM000024",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000025": {
+      "assessment_id": "ASM000025",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000026": {
+      "assessment_id": "ASM000026",
+      "student_id": "STU20260013",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000027": {
+      "assessment_id": "ASM000027",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000028": {
+      "assessment_id": "ASM000028",
+      "student_id": "STU20260013",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000029": {
+      "assessment_id": "ASM000029",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000030": {
+      "assessment_id": "ASM000030",
+      "student_id": "STU20260013",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000031": {
+      "assessment_id": "ASM000031",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 75,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000032": {
+      "assessment_id": "ASM000032",
+      "student_id": "STU20260014",
+      "subject_code": "MATH",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 82,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000033": {
+      "assessment_id": "ASM000033",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 68,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000034": {
+      "assessment_id": "ASM000034",
+      "student_id": "STU20260014",
+      "subject_code": "ENG",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 71,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000035": {
+      "assessment_id": "ASM000035",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 1",
+      "year": 2024,
+      "score": 79,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    },
+    "ASM000036": {
+      "assessment_id": "ASM000036",
+      "student_id": "STU20260014",
+      "subject_code": "SCI",
+      "term": "Term 2",
+      "year": 2024,
+      "score": 85,
+      "max_score": 100,
+      "date_recorded": "2026-05-26"
+    }
+  }
+}
