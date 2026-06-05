@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Assign Class - {{ teacher.name }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">Assign Class to {{ teacher.name }}</h2>
+<div class="card p-4" style="max-width: 500px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Class Level</label>
+      <select name="class_level" class="form-select" required>
+        {% for cls in class_levels %}
+        <option value="{{ cls }}">{{ cls }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Stream</label>
+      <select name="stream" class="form-select" required>
+        {% for s in streams %}
+        <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Subject (optional)</label>
+      <select name="subject_code" class="form-select">
+        <option value="">— General —</option>
+        {% for subj in subjects %}
+        <option value="{{ subj.subject_code }}">{{ subj.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" name="is_class_teacher" class="form-check-input" id="ct">
+      <label class="form-check-label" for="ct">Class Teacher</label>
+    </div>
+    <button type="submit" class="btn btn-success">Assign</button>
+    <a href="{{ url_for('teachers.view_teacher', teacher_id=teacher.id) }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

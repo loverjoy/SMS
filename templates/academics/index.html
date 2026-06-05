@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Academics{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-journal-text"></i> Academics</h2>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Record Assessments</h5>
+      <p class="text-muted">Enter exam and test scores for students by class, stream, term, and subject.</p>
+      <a href="{{ url_for('academics.record_assessments') }}" class="btn btn-success">Record Scores</a>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Academic Year</h5>
+      {% if current_year %}
+      <p><strong>{{ current_year.name }}</strong></p>
+      <ul class="list-unstyled small text-muted">
+        <li>Term 1: {{ current_year.term1_start }} – {{ current_year.term1_end }}</li>
+        <li>Term 2: {{ current_year.term2_start }} – {{ current_year.term2_end }}</li>
+        <li>Term 3: {{ current_year.term3_start }} – {{ current_year.term3_end }}</li>
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card p-4">
+  <h5 class="mb-3">GES Curriculum Subjects</h5>
+  <div class="row">
+    {% for subject in subjects %}
+    <div class="col-md-4 col-lg-3 mb-2">
+      <span class="badge bg-light text-dark border">{{ subject.name }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

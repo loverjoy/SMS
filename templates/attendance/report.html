@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Attendance Report{% endblock %}
+{% block content %}
+<h2 class="mb-4">Attendance Report</h2>
+
+<div class="card p-3 mb-4">
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <select name="class_level" class="form-select form-select-sm">
+        {% for cls in class_levels %}
+        <option value="{{ cls }}" {% if cls == class_level %}selected{% endif %}>{{ cls }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="stream" class="form-select form-select-sm">
+        {% for s in streams %}
+        <option value="{{ s }}" {% if s == stream %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="term" class="form-select form-select-sm">
+        {% for t in terms %}
+        <option value="{{ t }}" {% if t == term %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary btn-sm w-100">Generate</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-header">{{ class_level }} Stream {{ stream }} &middot; {{ term }} {{ year_name }}</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr><th>Student</th><th>Present</th><th>Absent</th><th>Late</th><th>Total Days</th><th>Rate</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report_data %}
+        <tr>
+          <td>{{ row.student.name }}</td>
+          <td class="text-success">{{ row.present }}</td>
+          <td class="text-danger">{{ row.absent }}</td>
+          <td class="text-warning">{{ row.late }}</td>
+          <td>{{ row.total }}</td>
+          <td>
+            <span class="badge {% if row.rate >= 90 %}bg-success{% elif row.rate >= 75 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+              {{ row.rate }}%
+            </span>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No attendance data.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - {{ school_name }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="ghana-stripe"></div>
+  <div class="login-page">
+    <div class="login-card card shadow-lg p-4 mx-3">
+      <div class="text-center mb-4">
+        <i class="bi bi-mortarboard-fill text-success" style="font-size: 3rem;"></i>
+        <h4 class="mt-2 fw-bold">{{ school_name }}</h4>
+        <p class="text-muted small">{{ school_motto }}</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} py-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">
+          <i class="bi bi-box-arrow-in-right"></i> Sign In
+        </button>
+      </form>
+
+      <div class="mt-4 p-3 bg-light rounded small">
+        <strong>Demo Accounts:</strong><br>
+        Admin: <code>admin</code> / <code>admin123</code><br>
+        Teacher: <code>kwame</code> / <code>teacher123</code><br>
+        Accountant: <code>accountant</code> / <code>accountant123</code><br>
+        Parent: <code>parent</code> / <code>parent123</code>
+      </div>
+      <div class="text-center mt-3">
+        <a href="{{ url_for('main.index') }}" class="text-muted small">&larr; Back to Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

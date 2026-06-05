@@ -61,6 +61,10 @@ htmlcov/
 *.tar.xz
 *.tar.zst
 
+# Database
+*.db
+ghana_school.db
+
 # Python specific
 *.pyc
 *.pyo

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Record Payment{% endblock %}
+{% block content %}
+<h2 class="mb-4">Record Fee Payment</h2>
+<div class="card p-4" style="max-width: 600px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Student ID *</label>
+      <input type="text" name="student_code" class="form-control" placeholder="e.g. STU20260001" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Fee Type</label>
+      <select name="fee_structure_id" class="form-select">
+        <option value="">General Payment</option>
+        {% for f in structures %}
+        <option value="{{ f.id }}">{{ f.name }} ({{ currency }} {{ "%.2f"|format(f.amount) }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Amount Paid ({{ currency }}) *</label>
+        <input type="number" name="amount_paid" class="form-control" step="0.01" min="0" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Payment Date</label>
+        <input type="date" name="payment_date" class="form-control" value="{{ today if today else '' }}">
+      </div>
+    </div>
+    <div class="row g-3 mt-0">
+      <div class="col-md-6">
+        <label class="form-label">Payment Method</label>
+        <select name="payment_method" class="form-select">
+          <option value="Cash">Cash</option>
+          <option value="Mobile Money">Mobile Money (MoMo)</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Cheque">Cheque</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Term</label>
+        <select name="term" class="form-select">
+          <option value="">—</option>
+          {% for t in terms %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="mb-3 mt-3">
+      <label class="form-label">Remarks</label>
+      <input type="text" name="remarks" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success">Record Payment</button>
+    <a href="{{ url_for('fees.fees_home') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

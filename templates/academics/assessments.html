@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Record Assessments{% endblock %}
+{% block content %}
+<h2 class="mb-4">Record Assessments</h2>
+
+<div class="card p-3 mb-4">
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-2">
+      <label class="form-label small">Class</label>
+      <select name="class_level" class="form-select form-select-sm">
+        {% for cls in class_levels %}
+        <option value="{{ cls }}" {% if cls == class_level %}selected{% endif %}>{{ cls }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Stream</label>
+      <select name="stream" class="form-select form-select-sm">
+        {% for s in streams %}
+        <option value="{{ s }}" {% if s == stream %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Term</label>
+      <select name="term" class="form-select form-select-sm">
+        {% for t in terms %}
+        <option value="{{ t }}" {% if t == term %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small">Subject</label>
+      <select name="subject_code" class="form-select form-select-sm">
+        {% for subj in subjects %}
+        <option value="{{ subj.subject_code }}" {% if subj.subject_code == subject_code %}selected{% endif %}>{{ subj.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary btn-sm w-100">Load</button>
+    </div>
+  </form>
+</div>
+
+<form method="POST">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>{{ class_level }} Stream {{ stream }} &middot; {{ term }} {{ year_name }}</span>
+      <div class="d-flex gap-2 align-items-center">
+        <select name="assessment_type" class="form-select form-select-sm" style="width: auto;">
+          <option value="Exam">Exam</option>
+          <option value="Class Test">Class Test</option>
+          <option value="Project">Project</option>
+        </select>
+        <input type="number" name="max_score" value="100" class="form-control form-control-sm" style="width: 80px;" title="Max Score">
+        <button type="submit" class="btn btn-success btn-sm">Save Scores</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Student ID</th><th>Name</th><th>Score</th><th>Current Grade</th></tr></thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td><code>{{ student.student_code }}</code></td>
+            <td>{{ student.name }}</td>
+            <td style="width: 120px;">
+              <input type="number" name="score_{{ student.id }}" class="form-control form-control-sm"
+                     min="0" max="100" step="0.5"
+                     value="{{ existing_scores[student.id].score if student.id in existing_scores else '' }}">
+            </td>
+            <td>
+              {% if student.id in existing_scores %}
+              <span class="badge badge-grade-{{ existing_scores[student.id].grade }}">{{ existing_scores[student.id].grade }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">No students in this class.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+{% endblock %}

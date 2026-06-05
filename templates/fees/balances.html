@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Fee Balances{% endblock %}
+{% block content %}
+<h2 class="mb-4">Outstanding Fee Balances</h2>
+
+<div class="card p-3 mb-4">
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <select name="term" class="form-select form-select-sm">
+        {% for t in terms %}
+        <option value="{{ t }}" {% if t == term %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary btn-sm w-100">Filter</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr><th>Student</th><th>Class</th><th>Due</th><th>Paid</th><th>Balance</th></tr>
+      </thead>
+      <tbody>
+        {% for info in balances %}
+        <tr>
+          <td>
+            <a href="{{ url_for('students.view_student', student_id=info.student.id) }}">{{ info.student.name }}</a>
+            <br><small class="text-muted">{{ info.student.student_code }}</small>
+          </td>
+          <td>{{ info.student.class_display }}</td>
+          <td>{{ currency }} {{ "%.2f"|format(info.total_due) }}</td>
+          <td class="text-success">{{ currency }} {{ "%.2f"|format(info.total_paid) }}</td>
+          <td class="{% if info.balance > 0 %}text-danger fw-bold{% endif %}">{{ currency }} {{ "%.2f"|format(info.balance) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No fee records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

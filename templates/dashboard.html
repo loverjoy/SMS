@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ school_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0">Dashboard</h2>
+    <p class="text-muted mb-0">Academic Year: <strong>{{ stats.academic_year }}</strong></p>
+  </div>
+  {% if current_user.is_admin or current_user.is_teacher %}
+  <a href="{{ url_for('students.add_student') }}" class="btn btn-success">
+    <i class="bi bi-person-plus"></i> Enroll Student
+  </a>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card red p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="text-muted small">Active Students</div>
+          <div class="fs-3 fw-bold">{{ stats.active_students }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card green p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
+        <div>
+          <div class="text-muted small">Active Teachers</div>
+          <div class="fs-3 fw-bold">{{ stats.active_teachers }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card gold p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+        <div>
+          <div class="text-muted small">Present Today</div>
+          <div class="fs-3 fw-bold">{{ stats.present_today }} <small class="text-danger fs-6">/ {{ stats.absent_today }} absent</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card blue p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon"><i class="bi bi-cash"></i></div>
+        <div>
+          <div class="text-muted small">Fees Collected</div>
+          <div class="fs-3 fw-bold">{{ currency }} {{ "%.2f"|format(stats.fees_collected) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <h5 class="mb-3"><i class="bi bi-bar-chart"></i> Students by Class Level</h5>
+      {% if stats.class_distribution %}
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>Class</th><th>Students</th><th>Distribution</th></tr></thead>
+          <tbody>
+            {% for cls, count in stats.class_distribution.items() %}
+            <tr>
+              <td>{{ cls }}</td>
+              <td>{{ count }}</td>
+              <td>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-success" style="width: {{ (count / stats.active_students * 100)|round }}%"></div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-muted">No student data available.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 mb-4">
+      <h5 class="mb-3"><i class="bi bi-info-circle"></i> Quick Info</h5>
+      <ul class="list-unstyled mb-0">
+        <li class="mb-2"><strong>BECE Candidates:</strong> {{ stats.bece_candidates }}</li>
+        <li class="mb-2"><strong>Total Enrolled:</strong> {{ stats.total_students }}</li>
+        {% if current_year %}
+        <li class="mb-2"><strong>Term 1:</strong> {{ current_year.term1_start }} – {{ current_year.term1_end }}</li>
+        <li class="mb-2"><strong>Term 2:</strong> {{ current_year.term2_start }} – {{ current_year.term2_end }}</li>
+        <li><strong>Term 3:</strong> {{ current_year.term3_start }} – {{ current_year.term3_end }}</li>
+        {% endif %}
+      </ul>
+    </div>
+    <div class="card p-4">
+      <h5 class="mb-3"><i class="bi bi-clock-history"></i> Recent Enrollments</h5>
+      {% for student in recent_students %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <a href="{{ url_for('students.view_student', student_id=student.id) }}">{{ student.name }}</a>
+        <span class="badge bg-secondary">{{ student.class_display }}</span>
+      </div>
+      {% else %}
+      <p class="text-muted small">No recent enrollments.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Class List{% endblock %}
+{% block content %}
+<h2 class="mb-4">Class List</h2>
+
+<div class="card p-3 mb-4 no-print">
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <select name="class_level" class="form-select">
+        {% for cls in class_levels %}
+        <option value="{{ cls }}" {% if cls == class_level %}selected{% endif %}>{{ cls }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="stream" class="form-select">
+        {% for s in streams %}
+        <option value="{{ s }}" {% if s == stream %}selected{% endif %}>Stream {{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Load</button>
+    </div>
+    <div class="col-md-2">
+      <button type="button" onclick="window.print()" class="btn btn-outline-secondary w-100">Print</button>
+    </div>
+  </form>
+</div>
+
+<div class="card p-4">
+  <div class="text-center mb-4">
+    <h4>{{ school_name }}</h4>
+    <h5>Class List: {{ class_level }} — Stream {{ stream }}</h5>
+    <p class="text-muted">{{ students|length }} student(s)</p>
+  </div>
+  <table class="table table-bordered">
+    <thead class="table-light">
+      <tr><th>#</th><th>Student ID</th><th>Name</th><th>Gender</th><th>Parent Contact</th></tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ student.student_code }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.gender }}</td>
+        <td>{{ student.parent_contact or '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No students in this class.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

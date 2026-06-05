@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-bar-chart"></i> Reports &amp; Analytics</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-success">{{ stats.active_students }}</div>
+      <div class="text-muted small">Active Students</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-primary">{{ stats.active_teachers }}</div>
+      <div class="text-muted small">Active Teachers</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-warning">{{ stats.bece_candidates }}</div>
+      <div class="text-muted small">BECE Candidates</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-info">{{ currency }} {{ "%.0f"|format(stats.fees_collected) }}</div>
+      <div class="text-muted small">Fees Collected</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Quick Reports</h5>
+      <div class="list-group list-group-flush">
+        <a href="{{ url_for('reports.class_list') }}" class="list-group-item list-group-item-action">Class Lists</a>
+        <a href="{{ url_for('reports.bece_candidates') }}" class="list-group-item list-group-item-action">BECE Candidates</a>
+        <a href="{{ url_for('attendance.attendance_report') }}" class="list-group-item list-group-item-action">Attendance Report</a>
+        <a href="{{ url_for('fees.fee_balances') }}" class="list-group-item list-group-item-action">Fee Balances</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Students by Stream</h5>
+      {% for stream, count in stats.stream_distribution.items() %}
+      <div class="d-flex justify-content-between py-1">
+        <span>Stream {{ stream }}</span><strong>{{ count }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Teachers by Subject</h5>
+      {% for subject, count in stats.subject_distribution.items() %}
+      <div class="d-flex justify-content-between py-1">
+        <span>{{ subject }}</span><strong>{{ count }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
