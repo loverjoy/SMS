@@ -1,10 +1,16 @@
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from ghana_sms.auth_utils import require_student_access, roles_required, validate_choice
+from ghana_sms.audit import log_audit
+from ghana_sms.auth_utils import (
+    filter_students_query_for_user,
+    require_student_access,
+    require_teacher_class_access,
+    roles_required,
+    validate_choice,
+)
 from ghana_sms.constants import (
     GHANA_REGIONS,
     VALID_CLASS_LEVELS,
@@ -21,7 +27,7 @@ students_bp = Blueprint("students", __name__)
 
 
 @students_bp.route("/")
-@roles_required("admin", "teacher", "accountant")
+@roles_required("admin", "teacher", "accountant", "parent")
 def list_students():
     query = request.args.get("q", "").strip()
     class_level = request.args.get("class_level", "")
@@ -42,6 +48,7 @@ def list_students():
         class_level=class_level or None,
         stream=stream or None,
     )
+    student_query = filter_students_query_for_user(student_query)
     pagination = paginate_query(student_query, page)
 
     return render_template(
@@ -63,12 +70,16 @@ def list_students():
 def add_student():
     if request.method == "POST":
         try:
+            class_level = validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level")
+            stream = validate_choice(request.form["stream"], VALID_STREAMS, "stream")
+            require_teacher_class_access(class_level, stream)
+
             student = Student(
                 name=request.form["name"].strip(),
                 date_of_birth=datetime.strptime(request.form["date_of_birth"], "%Y-%m-%d").date(),
                 gender=validate_choice(request.form["gender"], VALID_GENDERS, "gender"),
-                class_level=validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level"),
-                stream=validate_choice(request.form["stream"], VALID_STREAMS, "stream"),
+                class_level=class_level,
+                stream=stream,
                 region=request.form.get("region") or None,
                 district=request.form.get("district") or None,
                 address=request.form.get("address") or None,
@@ -81,6 +92,7 @@ def add_student():
                 medical_notes=request.form.get("medical_notes") or None,
             )
             SchoolService.add_student_with_retry(student)
+            log_audit("create", "student", student.id, {"name": student.name, "class": student.class_display})
             flash(f"Student {student.name} enrolled successfully.", "success")
             return redirect(url_for("students.view_student", student_id=student.id))
         except (KeyError, ValueError) as e:
@@ -113,14 +125,19 @@ def edit_student(student_id):
     if not student:
         from flask import abort
         abort(404)
+    require_student_access(student_id)
 
     if request.method == "POST":
         try:
+            class_level = validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level")
+            stream = validate_choice(request.form["stream"], VALID_STREAMS, "stream")
+            require_teacher_class_access(class_level, stream)
+
             student.name = request.form["name"].strip()
             student.date_of_birth = datetime.strptime(request.form["date_of_birth"], "%Y-%m-%d").date()
             student.gender = validate_choice(request.form["gender"], VALID_GENDERS, "gender")
-            student.class_level = validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level")
-            student.stream = validate_choice(request.form["stream"], VALID_STREAMS, "stream")
+            student.class_level = class_level
+            student.stream = stream
             student.region = request.form.get("region") or None
             student.district = request.form.get("district") or None
             student.address = request.form.get("address") or None
@@ -133,6 +150,7 @@ def edit_student(student_id):
             student.bece_index_number = request.form.get("bece_index_number") or None
             student.medical_notes = request.form.get("medical_notes") or None
             db.session.commit()
+            log_audit("update", "student", student.id, {"name": student.name})
             flash("Student record updated.", "success")
             return redirect(url_for("students.view_student", student_id=student.id))
         except (KeyError, ValueError) as e:
@@ -166,6 +184,9 @@ def promote_students():
             expected_class = request.form["expected_class_level"]
             expected_stream = request.form["expected_stream"]
             count = SchoolService.promote_students(student_ids, new_class, expected_class, expected_stream)
+            log_audit("promote", "student", details={
+                "count": count, "from": f"{expected_class} {expected_stream}", "to": new_class,
+            })
             flash(f"Successfully promoted {count} student(s) to {new_class}.", "success")
             return redirect(url_for("students.list_students"))
         except ValueError as e:

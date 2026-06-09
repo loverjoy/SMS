@@ -1,6 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_user, logout_user, login_required, current_user
 
+from ghana_sms.audit import log_audit
 from ghana_sms.auth_utils import (
     clear_login_attempts,
     get_safe_redirect,
@@ -29,6 +30,7 @@ def login():
         if user and user.is_active and user.check_password(password):
             clear_login_attempts()
             login_user(user)
+            log_audit("login", "user", user.id, {"username": user.username})
             return redirect(get_safe_redirect())
 
         record_failed_login()
@@ -40,6 +42,7 @@ def login():
 @auth_bp.route("/logout")
 @login_required
 def logout():
+    log_audit("logout", "user", current_user.id)
     logout_user()
     flash("You have been logged out.", "info")
     return redirect(url_for("auth.login"))

@@ -3,7 +3,7 @@ from datetime import date
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 
-from ghana_sms.auth_utils import roles_required
+from ghana_sms.auth_utils import roles_required, require_teacher_class_access
 from ghana_sms.constants import (
     VALID_ATTENDANCE_STATUSES,
     VALID_CLASS_LEVELS,
@@ -36,6 +36,8 @@ def mark_attendance():
     except ValueError:
         attendance_date = date.today()
         attendance_date_str = attendance_date.isoformat()
+
+    require_teacher_class_access(class_level, stream)
 
     students = SchoolService.get_class_students(class_level, stream)
     student_ids = [s.id for s in students]
@@ -92,6 +94,7 @@ def attendance_report():
     if term not in VALID_TERMS:
         term = "Term 2"
 
+    require_teacher_class_access(class_level, stream)
     report_data = SchoolService.get_attendance_report(class_level, stream, term, year_name)
 
     return render_template(

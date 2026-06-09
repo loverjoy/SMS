@@ -9,6 +9,7 @@ from ghana_sms.models import (
     ClassAssignment,
     FeePayment,
     FeeStructure,
+    ParentStudent,
     Student,
     Teacher,
     User,
@@ -152,6 +153,15 @@ def seed_database() -> None:
     )
     parent_user.set_password("parent123")
     db.session.add(parent_user)
+    db.session.flush()
+
+    if jhs_students:
+        for child in jhs_students[:2]:
+            db.session.add(ParentStudent(
+                user_id=parent_user.id,
+                student_id=child.id,
+                relationship_type="Parent",
+            ))
 
     for cls in VALID_CLASS_LEVELS:
         for term in ["Term 1", "Term 2", "Term 3"]:

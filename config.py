@@ -5,10 +5,17 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 
+def _normalize_database_url(url: str) -> str:
+    """Heroku and some hosts use postgres:// which SQLAlchemy 1.4+ rejects."""
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql://", 1)
+    return url
+
+
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "ghana-sms-dev-key-change-in-production")
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
-        "DATABASE_URL", f"sqlite:///{BASE_DIR / 'ghana_school.db'}"
+    SQLALCHEMY_DATABASE_URI = _normalize_database_url(
+        os.environ.get("DATABASE_URL", f"sqlite:///{BASE_DIR / 'ghana_school.db'}")
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SCHOOL_NAME = os.environ.get("SCHOOL_NAME", "Accra Model Basic School")
@@ -17,6 +24,14 @@ class Config:
     SCHOOL_PHONE = os.environ.get("SCHOOL_PHONE", "0302-123456")
     CURRENCY = "GHS"
 
+    # PostgreSQL connection pooling (ignored for SQLite)
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+        "pool_size": int(os.environ.get("DB_POOL_SIZE", "5")),
+        "max_overflow": int(os.environ.get("DB_MAX_OVERFLOW", "10")),
+    }
+
     # Session security
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
@@ -24,11 +39,19 @@ class Config:
     REMEMBER_COOKIE_HTTPONLY = True
     PERMANENT_SESSION_LIFETIME = timedelta(hours=8)
 
+    # Redis (optional — falls back to in-memory rate limiting)
+    REDIS_URL = os.environ.get("REDIS_URL", "")
+
     # Demo data seeding (disabled in production by default)
     SEED_DEMO_DATA = os.environ.get("SEED_DEMO_DATA", "true").lower() == "true"
     SHOW_DEMO_CREDENTIALS = os.environ.get("SHOW_DEMO_CREDENTIALS", "true").lower() == "true"
+    AUTO_MIGRATE = os.environ.get("AUTO_MIGRATE", "false").lower() == "true"
 
     WTF_CSRF_TIME_LIMIT = None
+
+    @staticmethod
+    def is_postgres() -> bool:
+        return Config.SQLALCHEMY_DATABASE_URI.startswith("postgresql")
 
 
 class ProductionConfig(Config):
@@ -37,6 +60,7 @@ class ProductionConfig(Config):
     SESSION_COOKIE_SECURE = True
     SEED_DEMO_DATA = os.environ.get("SEED_DEMO_DATA", "false").lower() == "true"
     SHOW_DEMO_CREDENTIALS = False
+    AUTO_MIGRATE = os.environ.get("AUTO_MIGRATE", "true").lower() == "true"
 
     @staticmethod
     def validate():
@@ -53,3 +77,6 @@ class TestConfig(Config):
     WTF_CSRF_ENABLED = False
     SEED_DEMO_DATA = False
     SHOW_DEMO_CREDENTIALS = False
+    AUTO_MIGRATE = False
+    REDIS_URL = ""
+    SQLALCHEMY_ENGINE_OPTIONS = {}

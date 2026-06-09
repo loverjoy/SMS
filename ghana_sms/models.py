@@ -24,10 +24,25 @@ class User(UserMixin, TimestampMixin, db.Model):
     phone = db.Column(db.String(20), nullable=True)
     is_active_user = db.Column(db.Boolean, default=True)
     teacher_id = db.Column(db.Integer, db.ForeignKey("teachers.id"), nullable=True)
-    student_id = db.Column(db.Integer, db.ForeignKey("students.id"), nullable=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("students.id"), nullable=True)  # legacy single-child link
 
     teacher = db.relationship("Teacher", back_populates="user_account", uselist=False)
-    student = db.relationship("Student", back_populates="parent_user", uselist=False)
+    student = db.relationship("Student", back_populates="parent_user", uselist=False, foreign_keys=[student_id])
+    parent_links = db.relationship("ParentStudent", back_populates="parent", cascade="all, delete-orphan")
+
+    def linked_student_ids(self) -> list:
+        if not self.is_parent:
+            return []
+        ids = [link.student_id for link in self.parent_links]
+        if self.student_id and self.student_id not in ids:
+            ids.append(self.student_id)
+        return ids
+
+    def linked_students(self):
+        ids = self.linked_student_ids()
+        if not ids:
+            return []
+        return Student.query.filter(Student.id.in_(ids)).order_by(Student.name).all()
 
     def set_password(self, password: str) -> None:
         self.password_hash = generate_password_hash(password)
@@ -139,7 +154,10 @@ class Student(TimestampMixin, db.Model):
     bece_index_number = db.Column(db.String(30), nullable=True)
     medical_notes = db.Column(db.Text, nullable=True)
 
-    parent_user = db.relationship("User", back_populates="student", uselist=False)
+    parent_user = db.relationship(
+        "User", back_populates="student", uselist=False, foreign_keys="User.student_id"
+    )
+    parent_links = db.relationship("ParentStudent", back_populates="student", cascade="all, delete-orphan")
     assessments = db.relationship("Assessment", back_populates="student", cascade="all, delete-orphan")
     attendance_records = db.relationship("Attendance", back_populates="student", cascade="all, delete-orphan")
     fee_payments = db.relationship("FeePayment", back_populates="student", cascade="all, delete-orphan")
@@ -247,3 +265,37 @@ class FeePayment(TimestampMixin, db.Model):
     __table_args__ = (
         Index("ix_fee_payment_year_student", "academic_year", "student_id"),
     )
+
+
+class ParentStudent(TimestampMixin, db.Model):
+    """Links parent/guardian accounts to one or more students."""
+
+    __tablename__ = "parent_students"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("students.id"), nullable=False, index=True)
+    relationship_type = db.Column(db.String(30), default="Parent")
+
+    parent = db.relationship("User", back_populates="parent_links")
+    student = db.relationship("Student", back_populates="parent_links")
+
+    __table_args__ = (
+        db.UniqueConstraint("user_id", "student_id", name="uq_parent_student"),
+    )
+
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_logs"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True, index=True)
+    action = db.Column(db.String(50), nullable=False, index=True)
+    entity_type = db.Column(db.String(50), nullable=False, index=True)
+    entity_id = db.Column(db.Integer, nullable=True)
+    details = db.Column(db.Text, nullable=True)
+    ip_address = db.Column(db.String(45), nullable=True)
+    user_agent = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
+    user = db.relationship("User")

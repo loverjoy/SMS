@@ -72,16 +72,34 @@
     </nav>
     {% endif %}
 
+    {% if current_user.is_parent %}
+    <div class="nav-section">My Children</div>
+    <nav class="nav flex-column">
+      {% for child in linked_children %}
+      <a class="nav-link" href="{{ url_for('students.view_student', student_id=child.id) }}">
+        <i class="bi bi-person me-2"></i> {{ child.name }}
+      </a>
+      <a class="nav-link ps-4" href="{{ url_for('reports.report_card', student_id=child.id) }}">
+        <i class="bi bi-file-earmark-text me-2"></i> Report — {{ child.name.split()[0] }}
+      </a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+
+    {% if current_user.is_admin %}
+    <div class="nav-section">Administration</div>
+    <nav class="nav flex-column">
+      <a class="nav-link {% if 'admin' in request.endpoint %}active{% endif %}" href="{{ url_for('admin.audit_log') }}">
+        <i class="bi bi-shield-check me-2"></i> Audit Log
+      </a>
+    </nav>
+    {% endif %}
+
     <div class="nav-section">Reports</div>
     <nav class="nav flex-column">
       {% if current_user.is_admin or current_user.is_teacher or current_user.is_accountant %}
       <a class="nav-link {% if 'reports' in request.endpoint %}active{% endif %}" href="{{ url_for('reports.reports_home') }}">
         <i class="bi bi-bar-chart me-2"></i> Reports
-      </a>
-      {% endif %}
-      {% if current_user.is_parent and current_user.student_id %}
-      <a class="nav-link" href="{{ url_for('reports.report_card', student_id=current_user.student_id) }}">
-        <i class="bi bi-file-earmark-text me-2"></i> My Child's Report
       </a>
       {% endif %}
     </nav>

@@ -1,7 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 
-from ghana_sms.auth_utils import require_student_access, roles_required
+from ghana_sms.auth_utils import require_student_access, roles_required, require_teacher_class_access
 from ghana_sms.constants import VALID_CLASS_LEVELS, VALID_STREAMS, VALID_TERMS
 from ghana_sms.models import Student
 from ghana_sms.services import SchoolService
@@ -37,6 +37,7 @@ def class_list():
         class_level = "JHS 1"
     if stream not in VALID_STREAMS:
         stream = "A"
+    require_teacher_class_access(class_level, stream)
     students = SchoolService.get_class_students(class_level, stream)
     return render_template(
         "reports/class_list.html",

@@ -1,7 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required, current_user
 
-from ghana_sms.auth_utils import roles_required
+from ghana_sms.auth_utils import roles_required, require_teacher_class_access
 from ghana_sms.constants import VALID_CLASS_LEVELS, VALID_STREAMS, VALID_TERMS
 from ghana_sms.extensions import db
 from ghana_sms.models import Assessment, Subject
@@ -38,6 +38,8 @@ def record_assessments():
         stream = "A"
     if term not in VALID_TERMS:
         term = "Term 1"
+
+    require_teacher_class_access(class_level, stream)
 
     students = SchoolService.get_class_students(class_level, stream)
     subjects = Subject.query.order_by(Subject.name).all()

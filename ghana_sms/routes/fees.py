@@ -6,6 +6,7 @@ from flask_login import login_required, current_user
 
 from sqlalchemy import func
 
+from ghana_sms.audit import log_audit
 from ghana_sms.auth_utils import can_access_payment, roles_required, validate_choice
 from ghana_sms.constants import FEE_CATEGORIES, VALID_CLASS_LEVELS, VALID_TERMS
 from ghana_sms.extensions import db
@@ -114,6 +115,11 @@ def record_payment():
             recorded_by=current_user.id,
         )
         SchoolService.add_payment_with_retry(payment)
+        log_audit("payment", "fee_payment", payment.id, {
+            "student_code": student.student_code,
+            "amount": str(amount_paid),
+            "receipt": payment.receipt_number,
+        })
         flash(f"Payment recorded. Receipt: {payment.receipt_number}", "success")
         return redirect(url_for("fees.receipt", payment_id=payment.id))
 

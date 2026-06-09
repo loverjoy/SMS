@@ -147,13 +147,43 @@ python3 -m unittest tests.test_school_system -v
 The application includes:
 
 - **CSRF protection** on all POST forms (Flask-WTF)
-- **Role-based access control** via centralized `@roles_required()` decorators
-- **Student/payment ownership checks** for parents
+- **Role-based access control** with `@roles_required()` decorators
+- **Teacher class scoping** — teachers only access assigned classes
+- **Multi-child parent accounts** via `parent_students` link table
+- **Audit logging** for logins, student changes, payments, and promotions
+- **Redis-backed rate limiting** (falls back to in-memory when Redis is unavailable)
 - **Safe redirect validation** on login
-- **Login rate limiting** (5 attempts per 5 minutes per IP)
 - **Session cookie hardening** (`HttpOnly`, `SameSite`, secure in production)
-- **Server-side validation** of class levels, streams, terms, and statuses
 - **Decimal money fields** to avoid floating-point rounding errors
+
+## Database Migrations
+
+Schema changes are managed with Flask-Migrate (Alembic):
+
+```bash
+export FLASK_APP=manage.py
+
+# Generate a migration after model changes
+FLASK_SKIP_DB_INIT=1 python3 -m flask db migrate -m "Describe change"
+
+# Apply migrations
+python3 -m flask db upgrade
+```
+
+Production auto-applies migrations when `AUTO_MIGRATE=true` (default in `ProductionConfig`).
+
+## PostgreSQL & Redis (Production)
+
+Start local PostgreSQL and Redis with Docker:
+
+```bash
+docker compose up -d
+export DATABASE_URL="postgresql://ghana_sms:ghana_sms@localhost:5432/ghana_sms"
+export REDIS_URL="redis://localhost:6379/0"
+export FLASK_APP=manage.py
+python3 -m flask db upgrade
+python3 app.py
+```
 
 ### Production deployment
 
@@ -161,26 +191,31 @@ Set these environment variables before going live:
 
 ```bash
 export SECRET_KEY="your-long-random-secret"
+export DATABASE_URL="postgresql://user:pass@host:5432/ghana_sms"
+export REDIS_URL="redis://host:6379/0"
 export SEED_DEMO_DATA=false
 export SHOW_DEMO_CREDENTIALS=false
-export DATABASE_URL="postgresql://..."   # recommended over SQLite
+export AUTO_MIGRATE=true
 ```
 
-Use `ProductionConfig` by setting `FLASK_CONFIG=production` or passing it to `create_app()`.
+Use `ProductionConfig` by passing it to `create_app(ProductionConfig)`.
 
 ## Configuration
 
 Environment variables (optional):
 
-| Variable                | Default                        | Description                    |
-|-------------------------|--------------------------------|--------------------------------|
-| `SECRET_KEY`            | (dev key)                      | Flask session secret           |
-| `DATABASE_URL`          | `sqlite:///ghana_school.db`    | Database connection            |
-| `SCHOOL_NAME`           | Accra Model Basic School       | School display name            |
-| `SCHOOL_MOTTO`          | Excellence Through Discipline  | School motto                   |
-| `PORT`                  | 5000                           | Server port                    |
-| `SEED_DEMO_DATA`        | `true`                         | Seed demo users/data on start  |
-| `SHOW_DEMO_CREDENTIALS` | `true`                         | Show demo passwords on login   |
+| Variable                | Default                        | Description                         |
+|-------------------------|--------------------------------|-------------------------------------|
+| `SECRET_KEY`            | (dev key)                      | Flask session secret                |
+| `DATABASE_URL`          | `sqlite:///ghana_school.db`    | Database connection (PostgreSQL recommended) |
+| `REDIS_URL`             | (empty)                        | Redis URL for persistent rate limiting |
+| `SCHOOL_NAME`           | Accra Model Basic School       | School display name                 |
+| `SCHOOL_MOTTO`          | Excellence Through Discipline  | School motto                        |
+| `PORT`                  | 5000                           | Server port                         |
+| `SEED_DEMO_DATA`        | `true`                         | Seed demo users/data on start       |
+| `SHOW_DEMO_CREDENTIALS` | `true`                         | Show demo passwords on login        |
+| `AUTO_MIGRATE`          | `false`                        | Run `flask db upgrade` on startup   |
+| `FLASK_SKIP_DB_INIT`    | —                              | Set to `1` when generating migrations |
 
 ## API Usage (Programmatic)
 

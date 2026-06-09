@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template
-from flask_login import login_required
+from flask_login import login_required, current_user
 
 from ghana_sms.models import AcademicYear, Student, Teacher
 from ghana_sms.services import SchoolService
@@ -15,8 +15,22 @@ def index():
 @main_bp.route("/dashboard")
 @login_required
 def dashboard():
-    stats = SchoolService.get_dashboard_stats()
     current_year = AcademicYear.query.filter_by(is_current=True).first()
+
+    if current_user.is_parent:
+        children = current_user.linked_students()
+        child_summaries = []
+        year_name = SchoolService.get_academic_year_name()
+        for child in children:
+            fee_info = SchoolService.get_student_fee_balance(child.id, year_name)
+            child_summaries.append({"student": child, "fee_info": fee_info})
+        return render_template(
+            "dashboard_parent.html",
+            children=child_summaries,
+            current_year=current_year,
+        )
+
+    stats = SchoolService.get_dashboard_stats()
     recent_students = Student.query.filter_by(status="Active").order_by(
         Student.created_at.desc()
     ).limit(5).all()
