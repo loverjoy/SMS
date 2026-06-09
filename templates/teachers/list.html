@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Teachers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><i class="bi bi-person-badge"></i> Teachers</h2>
+  {% if current_user.is_admin %}
+  <a href="{{ url_for('teachers.add_teacher') }}" class="btn btn-success btn-sm"><i class="bi bi-person-plus"></i> Add Teacher</a>
+  {% endif %}
+</div>
+
+<div class="card p-3 mb-4">
+  <form method="GET" class="row g-2">
+    <div class="col-md-4">
+      <input type="text" name="q" class="form-control" placeholder="Search teachers..." value="{{ query }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+  </form>
+</div>
+
+<div class="row g-3">
+  {% for teacher in teachers %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between">
+        <div>
+          <h5 class="mb-1">{{ teacher.name }}</h5>
+          <code class="small">{{ teacher.teacher_code }}</code>
+        </div>
+        <span class="badge bg-success">{{ teacher.status }}</span>
+      </div>
+      <p class="text-muted mb-2 mt-2"><i class="bi bi-book"></i> {{ teacher.subject_specialization }}</p>
+      <p class="small mb-2"><i class="bi bi-telephone"></i> {{ teacher.phone or '—' }}</p>
+      <p class="small mb-3"><i class="bi bi-mortarboard"></i> {{ teacher.qualification or '—' }}</p>
+      <a href="{{ url_for('teachers.view_teacher', teacher_id=teacher.id) }}" class="btn btn-sm btn-outline-primary">View Profile</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="alert alert-info">No teachers found.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

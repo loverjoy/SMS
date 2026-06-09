@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Ghana School Management System{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-flags">
+          <span style="background: var(--ghana-red)"></span>
+          <span style="background: var(--ghana-gold)"></span>
+          <span style="background: var(--ghana-green)"></span>
+        </div>
+        <h1>Ghana School Management System</h1>
+        <p class="lead mt-3 opacity-75">
+          A comprehensive, GES-aligned platform for managing students, teachers, academics,
+          attendance, fees, and reports — from KG1 through JHS 3.
+        </p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('auth.login') }}" class="btn btn-warning btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right"></i> Staff Login
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-5 mt-lg-0">
+        <div class="card bg-white bg-opacity-10 text-white border-0 p-4">
+          <h5 class="text-warning mb-3"><i class="bi bi-check-circle"></i> Key Features</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><i class="bi bi-dot"></i> Student enrollment &amp; promotion (KG1 – JHS 3)</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> Multi-stream support (A, B, C)</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> GES curriculum &amp; 3-term academic year</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> Assessment &amp; report card generation</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> Daily attendance tracking</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> Fee management in GHS</li>
+            <li class="mb-2"><i class="bi bi-dot"></i> BECE candidate tracking</li>
+            <li><i class="bi bi-dot"></i> Role-based access (Admin, Teacher, Accountant, Parent)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

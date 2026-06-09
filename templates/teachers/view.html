@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ teacher.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+  <div>
+    <h2>{{ teacher.name }}</h2>
+    <p class="text-muted"><code>{{ teacher.teacher_code }}</code> &middot; {{ teacher.subject_specialization }}</p>
+  </div>
+  {% if current_user.is_admin %}
+  <a href="{{ url_for('teachers.assign_class', teacher_id=teacher.id) }}" class="btn btn-primary btn-sm">Assign Class</a>
+  {% endif %}
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Contact Information</h5>
+      <table class="table table-sm table-borderless">
+        <tr><td class="text-muted">Phone</td><td>{{ teacher.phone or '—' }}</td></tr>
+        <tr><td class="text-muted">Email</td><td>{{ teacher.email or '—' }}</td></tr>
+        <tr><td class="text-muted">Qualification</td><td>{{ teacher.qualification or '—' }}</td></tr>
+        <tr><td class="text-muted">Staff ID</td><td>{{ teacher.staff_id or '—' }}</td></tr>
+        <tr><td class="text-muted">Hire Date</td><td>{{ teacher.hire_date }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Class Assignments</h5>
+      {% if teacher.class_assignments %}
+      <ul class="list-group list-group-flush">
+        {% for a in teacher.class_assignments %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ a.class_level }} - Stream {{ a.stream }}{% if a.subject_code %} ({{ a.subject_code }}){% endif %}</span>
+          {% if a.is_class_teacher %}<span class="badge bg-primary">Class Teacher</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted">No class assignments yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

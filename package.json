@@ -1,0 +1,17 @@
+{
+  "name": "ghana-sms",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "0.0.30"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260504.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.88.0"
+  }
+}

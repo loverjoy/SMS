@@ -61,6 +61,15 @@ htmlcov/
 *.tar.xz
 *.tar.zst
 
+# Database
+*.db
+ghana_school.db
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+.dev.vars
+
 # Python specific
 *.pyc
 *.pyo

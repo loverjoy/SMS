@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Fee Management{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><i class="bi bi-cash-stack"></i> Fee Management</h2>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('fees.fee_balances') }}" class="btn btn-outline-primary btn-sm">Balances</a>
+    <a href="{{ url_for('fees.add_fee_structure') }}" class="btn btn-outline-secondary btn-sm">Add Fee</a>
+    <a href="{{ url_for('fees.record_payment') }}" class="btn btn-success btn-sm">Record Payment</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card green p-3">
+      <div class="text-muted small">Total Collected ({{ year_name }})</div>
+      <div class="fs-3 fw-bold">{{ currency }} {{ "%.2f"|format(total_collected) }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h5 class="mb-3">Fee Structures</h5>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>Name</th><th>Category</th><th>Class</th><th>Term</th><th>Amount</th></tr></thead>
+          <tbody>
+            {% for f in structures[:15] %}
+            <tr>
+              <td>{{ f.name }}</td>
+              <td>{{ f.category }}</td>
+              <td>{{ f.class_level or 'All' }}</td>
+              <td>{{ f.term or 'Annual' }}</td>
+              <td>{{ currency }} {{ "%.2f"|format(f.amount) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <h5 class="mb-3">Recent Payments</h5>
+      {% for p in recent_payments %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <div>
+          <strong>{{ p.student.name }}</strong><br>
+          <small class="text-muted">{{ p.receipt_number }}</small>
+        </div>
+        <div class="text-end">
+          <span class="text-success">{{ currency }} {{ "%.2f"|format(p.amount_paid) }}</span><br>
+          <a href="{{ url_for('fees.receipt', payment_id=p.id) }}" class="small">Receipt</a>
+        </div>
+      </div>
+      {% else %}
+      <p class="text-muted">No payments recorded.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} - Student Profile{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h2>{{ student.name }}</h2>
+    <p class="text-muted mb-0">
+      <code>{{ student.student_code }}</code> &middot;
+      {{ student.class_display }} &middot;
+      <span class="badge {% if student.status == 'Active' %}bg-success{% else %}bg-secondary{% endif %}">{{ student.status }}</span>
+      {% if student.bece_candidate %}<span class="badge bg-warning text-dark">BECE Candidate</span>{% endif %}
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('reports.report_card', student_id=student.id) }}" class="btn btn-outline-primary btn-sm">Report Card</a>
+    <a href="{{ url_for('students.edit_student', student_id=student.id) }}" class="btn btn-primary btn-sm">Edit</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Personal Information</h5>
+      <table class="table table-sm table-borderless mb-0">
+        <tr><td class="text-muted" width="40%">Date of Birth</td><td>{{ student.date_of_birth }} (Age: {{ student.age }})</td></tr>
+        <tr><td class="text-muted">Gender</td><td>{{ student.gender }}</td></tr>
+        <tr><td class="text-muted">Region</td><td>{{ student.region or '—' }}</td></tr>
+        <tr><td class="text-muted">District</td><td>{{ student.district or '—' }}</td></tr>
+        <tr><td class="text-muted">Address</td><td>{{ student.address or '—' }}</td></tr>
+        <tr><td class="text-muted">Enrolled</td><td>{{ student.enrollment_date }}</td></tr>
+        {% if student.bece_index_number %}
+        <tr><td class="text-muted">BECE Index</td><td><strong>{{ student.bece_index_number }}</strong></td></tr>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Parent / Guardian</h5>
+      <table class="table table-sm table-borderless mb-0">
+        <tr><td class="text-muted" width="40%">Name</td><td>{{ student.parent_name or '—' }}</td></tr>
+        <tr><td class="text-muted">Contact</td><td>{{ student.parent_contact or '—' }}</td></tr>
+        <tr><td class="text-muted">Email</td><td>{{ student.parent_email or '—' }}</td></tr>
+        <tr><td class="text-muted">Emergency</td><td>{{ student.emergency_contact or '—' }}</td></tr>
+      </table>
+    </div>
+    <div class="card p-4 mt-3">
+      <h5 class="mb-3">Fee Summary</h5>
+      <table class="table table-sm table-borderless mb-0">
+        <tr><td class="text-muted">Total Due</td><td>{{ currency }} {{ "%.2f"|format(fee_info.total_due) }}</td></tr>
+        <tr><td class="text-muted">Total Paid</td><td class="text-success">{{ currency }} {{ "%.2f"|format(fee_info.total_paid) }}</td></tr>
+        <tr><td class="text-muted">Balance</td><td class="{% if fee_info.balance > 0 %}text-danger fw-bold{% endif %}">{{ currency }} {{ "%.2f"|format(fee_info.balance) }}</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

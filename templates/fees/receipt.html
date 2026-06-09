@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Receipt {{ payment.receipt_number }}{% endblock %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width: 500px;">
+  <div class="text-center report-card-header">
+    <h4>{{ school_name }}</h4>
+    <p class="text-muted mb-0">Official Fee Receipt</p>
+  </div>
+  <table class="table table-sm">
+    <tr><td class="text-muted">Receipt No.</td><td><strong>{{ payment.receipt_number }}</strong></td></tr>
+    <tr><td class="text-muted">Date</td><td>{{ payment.payment_date }}</td></tr>
+    <tr><td class="text-muted">Student</td><td>{{ payment.student.name }} ({{ payment.student.student_code }})</td></tr>
+    <tr><td class="text-muted">Class</td><td>{{ payment.student.class_display }}</td></tr>
+    <tr><td class="text-muted">Amount</td><td class="fs-5 text-success fw-bold">{{ currency }} {{ "%.2f"|format(payment.amount_paid) }}</td></tr>
+    <tr><td class="text-muted">Method</td><td>{{ payment.payment_method }}</td></tr>
+    <tr><td class="text-muted">Term</td><td>{{ payment.term or '—' }}</td></tr>
+    <tr><td class="text-muted">Academic Year</td><td>{{ payment.academic_year }}</td></tr>
+    {% if payment.remarks %}
+    <tr><td class="text-muted">Remarks</td><td>{{ payment.remarks }}</td></tr>
+    {% endif %}
+  </table>
+  <div class="d-flex gap-2 no-print">
+    <button onclick="window.print()" class="btn btn-primary btn-sm"><i class="bi bi-printer"></i> Print</button>
+    <a href="{{ url_for('fees.fees_home') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+</div>
+{% endblock %}

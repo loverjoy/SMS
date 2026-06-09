@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Report Card - {{ report.student.name }}{% endblock %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width: 700px;">
+  <div class="report-card-header text-center">
+    <h4>{{ school_name }}</h4>
+    <p class="text-muted mb-1">{{ school_motto }}</p>
+    <h5 class="mt-3">STUDENT REPORT CARD</h5>
+    <p class="mb-0"><strong>{{ report.term }} — {{ report.academic_year }}</strong></p>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-6">
+      <table class="table table-sm table-borderless">
+        <tr><td class="text-muted">Name</td><td><strong>{{ report.student.name }}</strong></td></tr>
+        <tr><td class="text-muted">Student ID</td><td>{{ report.student.student_code }}</td></tr>
+        <tr><td class="text-muted">Class</td><td>{{ report.student.class_display }}</td></tr>
+      </table>
+    </div>
+    <div class="col-6">
+      <table class="table table-sm table-borderless">
+        <tr><td class="text-muted">Gender</td><td>{{ report.student.gender }}</td></tr>
+        {% if report.attendance_rate is not none %}
+        <tr><td class="text-muted">Attendance</td><td>{{ report.attendance_rate }}% ({{ report.days_present }}/{{ report.days_recorded }} days)</td></tr>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+
+  <table class="table table-bordered">
+    <thead class="table-light">
+      <tr><th>Subject</th><th>Score</th><th>Percentage</th><th>Grade</th><th>Remarks</th></tr>
+    </thead>
+    <tbody>
+      {% for r in report.results %}
+      <tr>
+        <td>{{ r.subject }}</td>
+        <td>{{ r.score }}/{{ r.max_score }}</td>
+        <td>{{ r.percentage }}%</td>
+        <td><span class="badge badge-grade-{{ r.grade }}">{{ r.grade }}</span></td>
+        <td>{{ r.assessment_type }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No assessment records for this term.</td></tr>
+      {% endfor %}
+    </tbody>
+    {% if report.results %}
+    <tfoot class="table-light">
+      <tr>
+        <td><strong>Overall Average</strong></td>
+        <td colspan="2"><strong>{{ report.average_percentage }}%</strong></td>
+        <td colspan="2"><strong>{{ report.overall_grade }}</strong></td>
+      </tr>
+    </tfoot>
+    {% endif %}
+  </table>
+
+  <div class="mt-4 small text-muted">
+    <p class="mb-1"><strong>Grading Scale:</strong> A (80-100) Excellent | B (70-79) Very Good | C (60-69) Good | D (50-59) Credit | E (40-49) Pass | F (0-39) Fail</p>
+  </div>
+
+  <div class="d-flex gap-2 mt-3 no-print">
+    <button onclick="window.print()" class="btn btn-primary btn-sm"><i class="bi bi-printer"></i> Print</button>
+    <a href="{{ url_for('students.view_student', student_id=report.student.id) }}" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+</div>
+{% endblock %}

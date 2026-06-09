@@ -1,28 +1,12 @@
+#!/usr/bin/env python3
+"""Ghana School Management System - Web Application Entry Point."""
+
 import os
-from flask import Flask
-from supabase import create_client, Client
-from dotenv import load_dotenv
 
-load_dotenv()
+from ghana_sms.app_factory import create_app
 
-app = Flask(__name__)
+app = create_app()
 
-supabase: Client = create_client(
-    os.environ.get("SUPABASE_URL"),
-    os.environ.get("SUPABASE_KEY")
-)
-
-@app.route('/')
-def index():
-    response = supabase.table('todos').select("*").execute()
-    todos = response.data
-
-    html = '<h1>Todos</h1><ul>'
-    for todo in todos:
-        html += f'<li>{todo["name"]}</li>'
-    html += '</ul>'
-
-    return html
-
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=os.environ.get("FLASK_DEBUG", "0") == "1")

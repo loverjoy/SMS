@@ -1,0 +1,17 @@
+{% macro pagination_nav(pagination, endpoint, extra_args={}) %}
+{% if pagination.total_pages > 1 %}
+<nav aria-label="Pagination" class="mt-3">
+  <ul class="pagination pagination-sm justify-content-center">
+    <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for(endpoint, page=pagination.prev_page, **extra_args) }}">Previous</a>
+    </li>
+    <li class="page-item disabled">
+      <span class="page-link">Page {{ pagination.page }} of {{ pagination.total_pages }}</span>
+    </li>
+    <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for(endpoint, page=pagination.next_page, **extra_args) }}">Next</a>
+    </li>
+  </ul>
+</nav>
+{% endif %}
+{% endmacro %}

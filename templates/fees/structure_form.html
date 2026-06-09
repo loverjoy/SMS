@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Add Fee Structure{% endblock %}
+{% block content %}
+<h2 class="mb-4">Add Fee Structure</h2>
+<div class="card p-4" style="max-width: 600px;">
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label class="form-label">Fee Name *</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Category *</label>
+      <select name="category" class="form-select" required>
+        {% for cat in categories %}
+        <option value="{{ cat }}">{{ cat }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Class Level (blank = all)</label>
+        <select name="class_level" class="form-select">
+          <option value="">All Classes</option>
+          {% for cls in class_levels %}
+          <option value="{{ cls }}">{{ cls }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Term (blank = annual)</label>
+        <select name="term" class="form-select">
+          <option value="">Annual</option>
+          {% for t in terms %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="mb-3 mt-3">
+      <label class="form-label">Amount ({{ currency }}) *</label>
+      <input type="number" name="amount" class="form-control" step="0.01" min="0" required>
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" name="is_mandatory" class="form-check-input" id="mandatory" checked>
+      <label class="form-check-label" for="mandatory">Mandatory Fee</label>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="2"></textarea>
+    </div>
+    <p class="text-muted small">Academic Year: {{ year_name }}</p>
+    <button type="submit" class="btn btn-success">Add Fee Structure</button>
+    <a href="{{ url_for('fees.fees_home') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
