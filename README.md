@@ -50,27 +50,44 @@ A comprehensive, GES-aligned school management platform for Ghanaian basic schoo
 - Parents can view their child's report card
 - Secure password hashing
 
-## Quick Start
+## Quick Start (Local)
 
 ### Requirements
 - Python 3.8 or higher
 - pip
 
-### Installation
+### One-command start (Mac / Linux)
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd <project-directory>
+git clone https://github.com/loverjoy/SMS.git
+cd SMS
+chmod +x run_local.sh
+./run_local.sh
+```
 
-# Install dependencies
+Then open **http://127.0.0.1:5000** in your browser.
+
+### Manual setup
+
+```bash
+git clone https://github.com/loverjoy/SMS.git
+cd SMS
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-# Run the web application
 python3 app.py
 ```
 
-Open **http://localhost:5000** in your browser.
+Open **http://127.0.0.1:5000** (or http://localhost:5000).
+
+> **Note:** The Cloud Agent runs the app in a remote workspace. `localhost` in your browser only works when **you** start the server on your own machine using the steps above.
+
+### Troubleshooting `ERR_CONNECTION_REFUSED`
+
+1. Make sure `python3 app.py` is running in a terminal (you should see `Running on http://0.0.0.0:5000`).
+2. Use **http://127.0.0.1:5000** instead of localhost if needed.
+3. Check nothing else is using port 5000: `lsof -i :5000` (Mac/Linux) or `netstat -ano | findstr 5000` (Windows).
+4. Try a different port: `PORT=8080 python3 app.py` then open http://127.0.0.1:8080
 
 ### Demo Accounts
 
