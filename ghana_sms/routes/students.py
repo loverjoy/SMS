@@ -1,40 +1,53 @@
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required, current_user
+from flask_login import login_required
 
-from ghana_sms.constants import GHANA_REGIONS, VALID_CLASS_LEVELS, VALID_GENDERS, VALID_STREAMS, VALID_STUDENT_STATUSES
+from ghana_sms.auth_utils import require_student_access, roles_required, validate_choice
+from ghana_sms.constants import (
+    GHANA_REGIONS,
+    VALID_CLASS_LEVELS,
+    VALID_GENDERS,
+    VALID_STREAMS,
+    VALID_STUDENT_STATUSES,
+)
 from ghana_sms.extensions import db
 from ghana_sms.models import Student
+from ghana_sms.pagination import paginate_query
 from ghana_sms.services import SchoolService
 
 students_bp = Blueprint("students", __name__)
 
 
-def _admin_or_teacher_required():
-    if not (current_user.is_admin or current_user.is_teacher):
-        flash("You do not have permission to perform this action.", "danger")
-        return False
-    return True
-
-
 @students_bp.route("/")
-@login_required
+@roles_required("admin", "teacher", "accountant")
 def list_students():
-    query = request.args.get("q", "")
+    query = request.args.get("q", "").strip()
     class_level = request.args.get("class_level", "")
     stream = request.args.get("stream", "")
     status = request.args.get("status", "Active")
+    page = request.args.get("page", 1, type=int)
 
-    students = SchoolService.search_students(query, status=status or None)
-    if class_level:
-        students = [s for s in students if s.class_level == class_level]
-    if stream:
-        students = [s for s in students if s.stream == stream]
+    if class_level and class_level not in VALID_CLASS_LEVELS:
+        class_level = ""
+    if stream and stream not in VALID_STREAMS:
+        stream = ""
+    if status and status not in VALID_STUDENT_STATUSES:
+        status = "Active"
+
+    student_query = SchoolService.search_students(
+        query,
+        status=status or None,
+        class_level=class_level or None,
+        stream=stream or None,
+    )
+    pagination = paginate_query(student_query, page)
 
     return render_template(
         "students/list.html",
-        students=students,
+        students=pagination["items"],
+        pagination=pagination,
         class_levels=VALID_CLASS_LEVELS,
         streams=VALID_STREAMS,
         statuses=VALID_STUDENT_STATUSES,
@@ -46,20 +59,16 @@ def list_students():
 
 
 @students_bp.route("/add", methods=["GET", "POST"])
-@login_required
+@roles_required("admin", "teacher")
 def add_student():
-    if not _admin_or_teacher_required():
-        return redirect(url_for("students.list_students"))
-
     if request.method == "POST":
         try:
             student = Student(
-                student_code=SchoolService.generate_student_code(),
                 name=request.form["name"].strip(),
                 date_of_birth=datetime.strptime(request.form["date_of_birth"], "%Y-%m-%d").date(),
-                gender=request.form["gender"],
-                class_level=request.form["class_level"],
-                stream=request.form["stream"],
+                gender=validate_choice(request.form["gender"], VALID_GENDERS, "gender"),
+                class_level=validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level"),
+                stream=validate_choice(request.form["stream"], VALID_STREAMS, "stream"),
                 region=request.form.get("region") or None,
                 district=request.form.get("district") or None,
                 address=request.form.get("address") or None,
@@ -71,8 +80,7 @@ def add_student():
                 bece_index_number=request.form.get("bece_index_number") or None,
                 medical_notes=request.form.get("medical_notes") or None,
             )
-            db.session.add(student)
-            db.session.commit()
+            SchoolService.add_student_with_retry(student)
             flash(f"Student {student.name} enrolled successfully.", "success")
             return redirect(url_for("students.view_student", student_id=student.id))
         except (KeyError, ValueError) as e:
@@ -91,41 +99,44 @@ def add_student():
 @students_bp.route("/<int:student_id>")
 @login_required
 def view_student(student_id):
+    require_student_access(student_id)
     student = Student.query.get_or_404(student_id)
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
     fee_info = SchoolService.get_student_fee_balance(student.id, year_name)
     return render_template("students/view.html", student=student, fee_info=fee_info)
 
 
 @students_bp.route("/<int:student_id>/edit", methods=["GET", "POST"])
-@login_required
+@roles_required("admin", "teacher")
 def edit_student(student_id):
-    if not _admin_or_teacher_required():
-        return redirect(url_for("students.view_student", student_id=student_id))
-
-    student = Student.query.get_or_404(student_id)
+    student = db.session.get(Student, student_id)
+    if not student:
+        from flask import abort
+        abort(404)
 
     if request.method == "POST":
-        student.name = request.form["name"].strip()
-        student.date_of_birth = datetime.strptime(request.form["date_of_birth"], "%Y-%m-%d").date()
-        student.gender = request.form["gender"]
-        student.class_level = request.form["class_level"]
-        student.stream = request.form["stream"]
-        student.region = request.form.get("region") or None
-        student.district = request.form.get("district") or None
-        student.address = request.form.get("address") or None
-        student.parent_name = request.form.get("parent_name") or None
-        student.parent_contact = request.form.get("parent_contact") or None
-        student.parent_email = request.form.get("parent_email") or None
-        student.emergency_contact = request.form.get("emergency_contact") or None
-        student.status = request.form["status"]
-        student.bece_candidate = request.form.get("bece_candidate") == "on"
-        student.bece_index_number = request.form.get("bece_index_number") or None
-        student.medical_notes = request.form.get("medical_notes") or None
-        db.session.commit()
-        flash("Student record updated.", "success")
-        return redirect(url_for("students.view_student", student_id=student.id))
+        try:
+            student.name = request.form["name"].strip()
+            student.date_of_birth = datetime.strptime(request.form["date_of_birth"], "%Y-%m-%d").date()
+            student.gender = validate_choice(request.form["gender"], VALID_GENDERS, "gender")
+            student.class_level = validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level")
+            student.stream = validate_choice(request.form["stream"], VALID_STREAMS, "stream")
+            student.region = request.form.get("region") or None
+            student.district = request.form.get("district") or None
+            student.address = request.form.get("address") or None
+            student.parent_name = request.form.get("parent_name") or None
+            student.parent_contact = request.form.get("parent_contact") or None
+            student.parent_email = request.form.get("parent_email") or None
+            student.emergency_contact = request.form.get("emergency_contact") or None
+            student.status = validate_choice(request.form["status"], VALID_STUDENT_STATUSES, "status")
+            student.bece_candidate = request.form.get("bece_candidate") == "on"
+            student.bece_index_number = request.form.get("bece_index_number") or None
+            student.medical_notes = request.form.get("medical_notes") or None
+            db.session.commit()
+            flash("Student record updated.", "success")
+            return redirect(url_for("students.view_student", student_id=student.id))
+        except (KeyError, ValueError) as e:
+            flash(f"Error updating student: {e}", "danger")
 
     return render_template(
         "students/form.html",
@@ -139,24 +150,30 @@ def edit_student(student_id):
 
 
 @students_bp.route("/promote", methods=["GET", "POST"])
-@login_required
+@roles_required("admin")
 def promote_students():
-    if not current_user.is_admin:
-        flash("Only administrators can promote students.", "danger")
-        return redirect(url_for("students.list_students"))
-
-    if request.method == "POST":
-        student_ids = [int(i) for i in request.form.getlist("student_ids")]
-        new_class = request.form["new_class_level"]
-        count = SchoolService.promote_students(student_ids, new_class)
-        flash(f"Successfully promoted {count} student(s) to {new_class}.", "success")
-        return redirect(url_for("students.list_students"))
-
     class_level = request.args.get("class_level", "Primary 6")
     stream = request.args.get("stream", "A")
+    if class_level not in VALID_CLASS_LEVELS:
+        class_level = "Primary 6"
+    if stream not in VALID_STREAMS:
+        stream = "A"
+
+    if request.method == "POST":
+        try:
+            student_ids = [int(i) for i in request.form.getlist("student_ids")]
+            new_class = validate_choice(request.form["new_class_level"], VALID_CLASS_LEVELS, "class level")
+            expected_class = request.form["expected_class_level"]
+            expected_stream = request.form["expected_stream"]
+            count = SchoolService.promote_students(student_ids, new_class, expected_class, expected_stream)
+            flash(f"Successfully promoted {count} student(s) to {new_class}.", "success")
+            return redirect(url_for("students.list_students"))
+        except ValueError as e:
+            flash(str(e), "danger")
+
     students = SchoolService.get_class_students(class_level, stream)
-    idx = VALID_CLASS_LEVELS.index(class_level) if class_level in VALID_CLASS_LEVELS else -1
-    next_class = VALID_CLASS_LEVELS[idx + 1] if idx >= 0 and idx < len(VALID_CLASS_LEVELS) - 1 else None
+    idx = VALID_CLASS_LEVELS.index(class_level)
+    next_class = VALID_CLASS_LEVELS[idx + 1] if idx < len(VALID_CLASS_LEVELS) - 1 else None
 
     return render_template(
         "students/promote.html",

@@ -142,17 +142,45 @@ python3 school_management_system.py --demo
 python3 -m unittest tests.test_school_system -v
 ```
 
+## Security
+
+The application includes:
+
+- **CSRF protection** on all POST forms (Flask-WTF)
+- **Role-based access control** via centralized `@roles_required()` decorators
+- **Student/payment ownership checks** for parents
+- **Safe redirect validation** on login
+- **Login rate limiting** (5 attempts per 5 minutes per IP)
+- **Session cookie hardening** (`HttpOnly`, `SameSite`, secure in production)
+- **Server-side validation** of class levels, streams, terms, and statuses
+- **Decimal money fields** to avoid floating-point rounding errors
+
+### Production deployment
+
+Set these environment variables before going live:
+
+```bash
+export SECRET_KEY="your-long-random-secret"
+export SEED_DEMO_DATA=false
+export SHOW_DEMO_CREDENTIALS=false
+export DATABASE_URL="postgresql://..."   # recommended over SQLite
+```
+
+Use `ProductionConfig` by setting `FLASK_CONFIG=production` or passing it to `create_app()`.
+
 ## Configuration
 
 Environment variables (optional):
 
-| Variable       | Default                        | Description          |
-|----------------|--------------------------------|----------------------|
-| `SECRET_KEY`   | (dev key)                      | Flask session secret |
-| `DATABASE_URL` | `sqlite:///ghana_school.db`    | Database connection  |
-| `SCHOOL_NAME`  | Accra Model Basic School       | School display name  |
-| `SCHOOL_MOTTO` | Excellence Through Discipline  | School motto         |
-| `PORT`         | 5000                           | Server port          |
+| Variable                | Default                        | Description                    |
+|-------------------------|--------------------------------|--------------------------------|
+| `SECRET_KEY`            | (dev key)                      | Flask session secret           |
+| `DATABASE_URL`          | `sqlite:///ghana_school.db`    | Database connection            |
+| `SCHOOL_NAME`           | Accra Model Basic School       | School display name            |
+| `SCHOOL_MOTTO`          | Excellence Through Discipline  | School motto                   |
+| `PORT`                  | 5000                           | Server port                    |
+| `SEED_DEMO_DATA`        | `true`                         | Seed demo users/data on start  |
+| `SHOW_DEMO_CREDENTIALS` | `true`                         | Show demo passwords on login   |
 
 ## API Usage (Programmatic)
 

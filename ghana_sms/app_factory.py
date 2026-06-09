@@ -2,15 +2,18 @@ from pathlib import Path
 
 from flask import Flask
 
-from config import Config
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-from ghana_sms.extensions import db, login_manager
+from config import Config, ProductionConfig
+from ghana_sms.extensions import db, login_manager, csrf
 from ghana_sms.models import User
 from ghana_sms.seed import seed_database
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 def create_app(config_class=Config) -> Flask:
+    if config_class is ProductionConfig:
+        ProductionConfig.validate()
+
     app = Flask(
         __name__,
         template_folder=str(BASE_DIR / "templates"),
@@ -20,10 +23,11 @@ def create_app(config_class=Config) -> Flask:
 
     db.init_app(app)
     login_manager.init_app(app)
+    csrf.init_app(app)
 
     @login_manager.user_loader
     def load_user(user_id):
-        return User.query.get(int(user_id))
+        return db.session.get(User, int(user_id))
 
     from ghana_sms.routes.auth import auth_bp
     from ghana_sms.routes.main import main_bp
@@ -49,11 +53,12 @@ def create_app(config_class=Config) -> Flask:
             "school_name": app.config["SCHOOL_NAME"],
             "school_motto": app.config["SCHOOL_MOTTO"],
             "currency": app.config["CURRENCY"],
+            "show_demo_credentials": app.config.get("SHOW_DEMO_CREDENTIALS", False),
         }
 
     with app.app_context():
         db.create_all()
-        if not app.config.get("TESTING"):
+        if app.config.get("SEED_DEMO_DATA"):
             seed_database()
 
     return app

@@ -1,53 +1,66 @@
 from datetime import date
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required, current_user
+from flask_login import current_user
 
-from ghana_sms.constants import VALID_ATTENDANCE_STATUSES, VALID_CLASS_LEVELS, VALID_STREAMS, VALID_TERMS
-from ghana_sms.models import Attendance
+from ghana_sms.auth_utils import roles_required
+from ghana_sms.constants import (
+    VALID_ATTENDANCE_STATUSES,
+    VALID_CLASS_LEVELS,
+    VALID_STREAMS,
+    VALID_TERMS,
+)
 from ghana_sms.services import SchoolService
 
 attendance_bp = Blueprint("attendance", __name__)
 
 
 @attendance_bp.route("/", methods=["GET", "POST"])
-@login_required
+@roles_required("admin", "teacher")
 def mark_attendance():
-    if not (current_user.is_admin or current_user.is_teacher):
-        flash("You do not have permission to mark attendance.", "danger")
-        return redirect(url_for("main.dashboard"))
-
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
     class_level = request.args.get("class_level", "JHS 1")
     stream = request.args.get("stream", "A")
     term = request.args.get("term", "Term 2")
-    attendance_date = request.args.get("date", date.today().isoformat())
+    attendance_date_str = request.args.get("date", date.today().isoformat())
+
+    if class_level not in VALID_CLASS_LEVELS:
+        class_level = "JHS 1"
+    if stream not in VALID_STREAMS:
+        stream = "A"
+    if term not in VALID_TERMS:
+        term = "Term 2"
+
+    try:
+        attendance_date = date.fromisoformat(attendance_date_str)
+    except ValueError:
+        attendance_date = date.today()
+        attendance_date_str = attendance_date.isoformat()
 
     students = SchoolService.get_class_students(class_level, stream)
+    student_ids = [s.id for s in students]
 
     if request.method == "POST":
         records = {}
         for student in students:
             status = request.form.get(f"status_{student.id}", "Present")
+            if status not in VALID_ATTENDANCE_STATUSES:
+                status = "Present"
             records[student.id] = status
-        SchoolService.record_bulk_attendance(
-            class_level, stream, date.fromisoformat(attendance_date),
-            records, term, year_name, current_user.id,
-        )
-        flash(f"Attendance recorded for {len(records)} students.", "success")
+        try:
+            SchoolService.record_bulk_attendance(
+                class_level, stream, attendance_date,
+                records, term, year_name, current_user.id,
+            )
+            flash(f"Attendance recorded for {len(records)} students.", "success")
+        except ValueError as e:
+            flash(str(e), "danger")
         return redirect(url_for(
             "attendance.mark_attendance",
-            class_level=class_level, stream=stream, term=term, date=attendance_date,
+            class_level=class_level, stream=stream, term=term, date=attendance_date_str,
         ))
 
-    existing = {}
-    for student in students:
-        record = Attendance.query.filter_by(
-            student_id=student.id, attendance_date=date.fromisoformat(attendance_date)
-        ).first()
-        if record:
-            existing[student.id] = record.status
+    existing = SchoolService.get_attendance_for_date(student_ids, attendance_date)
 
     return render_template(
         "attendance/mark.html",
@@ -59,44 +72,27 @@ def mark_attendance():
         class_level=class_level,
         stream=stream,
         term=term,
-        attendance_date=attendance_date,
+        attendance_date=attendance_date_str,
         existing=existing,
     )
 
 
 @attendance_bp.route("/report")
-@login_required
+@roles_required("admin", "teacher")
 def attendance_report():
     class_level = request.args.get("class_level", "JHS 1")
     stream = request.args.get("stream", "A")
     term = request.args.get("term", "Term 2")
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
 
-    students = SchoolService.get_class_students(class_level, stream)
-    report_data = []
-    for student in students:
-        total = Attendance.query.filter_by(
-            student_id=student.id, term=term, academic_year=year_name
-        ).count()
-        present = Attendance.query.filter_by(
-            student_id=student.id, term=term, academic_year=year_name, status="Present"
-        ).count()
-        absent = Attendance.query.filter_by(
-            student_id=student.id, term=term, academic_year=year_name, status="Absent"
-        ).count()
-        late = Attendance.query.filter_by(
-            student_id=student.id, term=term, academic_year=year_name, status="Late"
-        ).count()
-        rate = round((present / total) * 100, 1) if total else 0
-        report_data.append({
-            "student": student,
-            "total": total,
-            "present": present,
-            "absent": absent,
-            "late": late,
-            "rate": rate,
-        })
+    if class_level not in VALID_CLASS_LEVELS:
+        class_level = "JHS 1"
+    if stream not in VALID_STREAMS:
+        stream = "A"
+    if term not in VALID_TERMS:
+        term = "Term 2"
+
+    report_data = SchoolService.get_attendance_report(class_level, stream, term, year_name)
 
     return render_template(
         "attendance/report.html",

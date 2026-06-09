@@ -1,8 +1,12 @@
 from datetime import date
+from decimal import Decimal, InvalidOperation
 
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required, current_user
 
+from sqlalchemy import func
+
+from ghana_sms.auth_utils import can_access_payment, roles_required, validate_choice
 from ghana_sms.constants import FEE_CATEGORIES, VALID_CLASS_LEVELS, VALID_TERMS
 from ghana_sms.extensions import db
 from ghana_sms.models import FeePayment, FeeStructure, Student
@@ -12,41 +16,53 @@ fees_bp = Blueprint("fees", __name__)
 
 
 @fees_bp.route("/")
-@login_required
+@roles_required("admin", "accountant")
 def fees_home():
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
     structures = FeeStructure.query.filter_by(academic_year=year_name).order_by(
         FeeStructure.class_level, FeeStructure.term
     ).all()
     recent_payments = FeePayment.query.order_by(FeePayment.payment_date.desc()).limit(10).all()
-    total_collected = sum(p.amount_paid for p in FeePayment.query.filter_by(academic_year=year_name).all())
+    total_collected = (
+        db.session.query(func.coalesce(func.sum(FeePayment.amount_paid), 0))
+        .filter(FeePayment.academic_year == year_name)
+        .scalar()
+    )
     return render_template(
         "fees/index.html",
         structures=structures,
         recent_payments=recent_payments,
-        total_collected=total_collected,
+        total_collected=float(total_collected or 0),
         year_name=year_name,
     )
 
 
 @fees_bp.route("/structure/add", methods=["GET", "POST"])
-@login_required
+@roles_required("admin", "accountant")
 def add_fee_structure():
-    if not (current_user.is_admin or current_user.is_accountant):
-        flash("You do not have permission to manage fee structures.", "danger")
-        return redirect(url_for("fees.fees_home"))
-
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
 
     if request.method == "POST":
+        try:
+            amount = Decimal(request.form["amount"])
+        except (InvalidOperation, KeyError):
+            flash("Invalid fee amount.", "danger")
+            return redirect(url_for("fees.add_fee_structure"))
+
+        class_level = request.form.get("class_level") or None
+        if class_level:
+            class_level = validate_choice(class_level, VALID_CLASS_LEVELS, "class level")
+
+        term = request.form.get("term") or None
+        if term:
+            term = validate_choice(term, VALID_TERMS, "term")
+
         structure = FeeStructure(
             name=request.form["name"].strip(),
-            category=request.form["category"],
-            class_level=request.form.get("class_level") or None,
-            amount=float(request.form["amount"]),
-            term=request.form.get("term") or None,
+            category=validate_choice(request.form["category"], FEE_CATEGORIES, "category"),
+            class_level=class_level,
+            amount=amount,
+            term=term,
             academic_year=year_name,
             is_mandatory=request.form.get("is_mandatory") == "on",
             description=request.form.get("description") or None,
@@ -66,35 +82,38 @@ def add_fee_structure():
 
 
 @fees_bp.route("/payment", methods=["GET", "POST"])
-@login_required
+@roles_required("admin", "accountant")
 def record_payment():
-    if not (current_user.is_admin or current_user.is_accountant):
-        flash("You do not have permission to record payments.", "danger")
-        return redirect(url_for("fees.fees_home"))
-
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
 
     if request.method == "POST":
-        student = Student.query.filter_by(student_code=request.form["student_code"]).first()
+        student = Student.query.filter_by(student_code=request.form["student_code"].strip()).first()
         if not student:
             flash("Student not found.", "danger")
             return redirect(url_for("fees.record_payment"))
 
+        try:
+            amount_paid = Decimal(request.form["amount_paid"])
+        except (InvalidOperation, KeyError):
+            flash("Invalid payment amount.", "danger")
+            return redirect(url_for("fees.record_payment"))
+
+        term = request.form.get("term") or None
+        if term:
+            term = validate_choice(term, VALID_TERMS, "term")
+
         payment = FeePayment(
             student_id=student.id,
             fee_structure_id=int(request.form["fee_structure_id"]) if request.form.get("fee_structure_id") else None,
-            amount_paid=float(request.form["amount_paid"]),
+            amount_paid=amount_paid,
             payment_date=date.fromisoformat(request.form.get("payment_date", date.today().isoformat())),
             payment_method=request.form.get("payment_method", "Cash"),
-            receipt_number=SchoolService.generate_receipt_number(),
-            term=request.form.get("term") or None,
+            term=term,
             academic_year=year_name,
             remarks=request.form.get("remarks") or None,
             recorded_by=current_user.id,
         )
-        db.session.add(payment)
-        db.session.commit()
+        SchoolService.add_payment_with_retry(payment)
         flash(f"Payment recorded. Receipt: {payment.receipt_number}", "success")
         return redirect(url_for("fees.receipt", payment_id=payment.id))
 
@@ -112,19 +131,44 @@ def record_payment():
 @login_required
 def receipt(payment_id):
     payment = FeePayment.query.get_or_404(payment_id)
+    if not can_access_payment(payment):
+        flash("You do not have permission to view this receipt.", "danger")
+        return redirect(url_for("main.dashboard"))
     return render_template("fees/receipt.html", payment=payment)
 
 
 @fees_bp.route("/balances")
-@login_required
+@roles_required("admin", "accountant")
 def fee_balances():
-    current_year = SchoolService.get_current_academic_year()
-    year_name = current_year.name if current_year else "2025/2026"
+    year_name = SchoolService.get_academic_year_name()
     term = request.args.get("term", "Term 1")
-    students = Student.query.filter_by(status="Active").order_by(Student.class_level, Student.name).all()
-    balances = []
-    for student in students:
-        info = SchoolService.get_student_fee_balance(student.id, year_name, term)
-        if info["balance"] > 0 or info["total_paid"] > 0:
-            balances.append(info)
-    return render_template("fees/balances.html", balances=balances, term=term, year_name=year_name, terms=VALID_TERMS)
+    if term not in VALID_TERMS:
+        term = "Term 1"
+    page = request.args.get("page", 1, type=int)
+
+    all_balances = SchoolService.get_fee_balances_batch(year_name, term)
+    total = len(all_balances)
+    per_page = 25
+    page = max(1, page)
+    start = (page - 1) * per_page
+    end = start + per_page
+    balances = all_balances[start:end]
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    pagination = {
+        "page": page,
+        "total_pages": total_pages,
+        "total": total,
+        "has_prev": page > 1,
+        "has_next": page < total_pages,
+        "prev_page": page - 1,
+        "next_page": page + 1,
+    }
+
+    return render_template(
+        "fees/balances.html",
+        balances=balances,
+        pagination=pagination,
+        term=term,
+        year_name=year_name,
+        terms=VALID_TERMS,
+    )

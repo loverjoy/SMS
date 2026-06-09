@@ -25,6 +25,7 @@
       {% endwith %}
 
       <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="mb-3">
           <label class="form-label">Username</label>
           <input type="text" name="username" class="form-control" required autofocus>
@@ -38,6 +39,7 @@
         </button>
       </form>
 
+      {% if show_demo_credentials %}
       <div class="mt-4 p-3 bg-light rounded small">
         <strong>Demo Accounts:</strong><br>
         Admin: <code>admin</code> / <code>admin123</code><br>
@@ -45,6 +47,7 @@
         Accountant: <code>accountant</code> / <code>accountant123</code><br>
         Parent: <code>parent</code> / <code>parent123</code>
       </div>
+      {% endif %}
       <div class="text-center mt-3">
         <a href="{{ url_for('main.index') }}" class="text-muted small">&larr; Back to Home</a>
       </div>

@@ -4,6 +4,7 @@
 <h2 class="mb-4">Assign Class to {{ teacher.name }}</h2>
 <div class="card p-4" style="max-width: 500px;">
   <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="mb-3">
       <label class="form-label">Class Level</label>
       <select name="class_level" class="form-select" required>

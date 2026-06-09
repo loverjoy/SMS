@@ -77,5 +77,7 @@
     </table>
   </div>
 </div>
-<p class="text-muted mt-2 small">{{ students|length }} student(s) found</p>
+<p class="text-muted mt-2 small">{{ pagination.total }} student(s) found</p>
+{% from "_pagination.html" import pagination_nav %}
+{{ pagination_nav(pagination, "students.list_students", {"q": query, "class_level": selected_class, "stream": selected_stream, "status": selected_status}) }}
 {% endblock %}

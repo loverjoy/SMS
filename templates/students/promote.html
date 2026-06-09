@@ -29,6 +29,9 @@
 
 {% if next_class %}
 <form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="expected_class_level" value="{{ class_level }}">
+  <input type="hidden" name="expected_stream" value="{{ stream }}">
   <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
       <span>Promote from <strong>{{ class_level }} Stream {{ stream }}</strong> to <strong>{{ next_class }}</strong></span>

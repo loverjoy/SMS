@@ -43,4 +43,6 @@
     </table>
   </div>
 </div>
+{% from "_pagination.html" import pagination_nav %}
+{{ pagination_nav(pagination, "fees.fee_balances", {"term": term}) }}
 {% endblock %}

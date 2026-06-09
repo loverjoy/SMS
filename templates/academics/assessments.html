@@ -44,6 +44,7 @@
 </div>
 
 <form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
       <span>{{ class_level }} Stream {{ stream }} &middot; {{ term }} {{ year_name }}</span>

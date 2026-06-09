@@ -4,6 +4,7 @@
 <h2 class="mb-4">Record Fee Payment</h2>
 <div class="card p-4" style="max-width: 600px;">
   <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="mb-3">
       <label class="form-label">Student ID *</label>
       <input type="text" name="student_code" class="form-control" placeholder="e.g. STU20260001" required>

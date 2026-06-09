@@ -1,7 +1,8 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required, current_user
+from flask_login import login_required
 from sqlalchemy import or_
 
+from ghana_sms.auth_utils import roles_required, validate_choice
 from ghana_sms.constants import VALID_CLASS_LEVELS, VALID_STREAMS
 from ghana_sms.extensions import db
 from ghana_sms.models import ClassAssignment, Subject, Teacher
@@ -11,7 +12,7 @@ teachers_bp = Blueprint("teachers", __name__)
 
 
 @teachers_bp.route("/")
-@login_required
+@roles_required("admin", "teacher")
 def list_teachers():
     query = request.args.get("q", "")
     teachers = Teacher.query
@@ -29,13 +30,10 @@ def list_teachers():
 
 
 @teachers_bp.route("/add", methods=["GET", "POST"])
-@login_required
+@roles_required("admin")
 def add_teacher():
-    if not current_user.is_admin:
-        flash("Only administrators can add teachers.", "danger")
-        return redirect(url_for("teachers.list_teachers"))
-
     subjects = Subject.query.order_by(Subject.name).all()
+    subject_names = [s.name for s in subjects]
 
     if request.method == "POST":
         teacher = Teacher(
@@ -52,32 +50,27 @@ def add_teacher():
         flash(f"Teacher {teacher.name} added successfully.", "success")
         return redirect(url_for("teachers.view_teacher", teacher_id=teacher.id))
 
-    subject_names = [s.name for s in subjects]
     return render_template("teachers/form.html", teacher=None, subjects=subject_names)
 
 
 @teachers_bp.route("/<int:teacher_id>")
-@login_required
+@roles_required("admin", "teacher")
 def view_teacher(teacher_id):
     teacher = Teacher.query.get_or_404(teacher_id)
     return render_template("teachers/view.html", teacher=teacher)
 
 
 @teachers_bp.route("/<int:teacher_id>/assign", methods=["GET", "POST"])
-@login_required
+@roles_required("admin")
 def assign_class(teacher_id):
-    if not current_user.is_admin:
-        flash("Only administrators can assign classes.", "danger")
-        return redirect(url_for("teachers.view_teacher", teacher_id=teacher_id))
-
     teacher = Teacher.query.get_or_404(teacher_id)
     subjects = Subject.query.order_by(Subject.name).all()
 
     if request.method == "POST":
         assignment = ClassAssignment(
             teacher_id=teacher.id,
-            class_level=request.form["class_level"],
-            stream=request.form["stream"],
+            class_level=validate_choice(request.form["class_level"], VALID_CLASS_LEVELS, "class level"),
+            stream=validate_choice(request.form["stream"], VALID_STREAMS, "stream"),
             subject_code=request.form.get("subject_code") or None,
             is_class_teacher=request.form.get("is_class_teacher") == "on",
         )

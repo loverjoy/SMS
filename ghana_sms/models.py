@@ -1,6 +1,7 @@
 from datetime import datetime, date
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
+from sqlalchemy import Numeric, Index
 
 from ghana_sms.extensions import db
 from ghana_sms.constants import percentage_to_grade
@@ -49,6 +50,10 @@ class User(UserMixin, TimestampMixin, db.Model):
     @property
     def is_parent(self) -> bool:
         return self.role == "parent"
+
+    @property
+    def is_active(self) -> bool:
+        return bool(self.is_active_user)
 
 
 class AcademicYear(TimestampMixin, db.Model):
@@ -168,6 +173,14 @@ class Assessment(TimestampMixin, db.Model):
 
     student = db.relationship("Student", back_populates="assessments")
 
+    __table_args__ = (
+        db.UniqueConstraint(
+            "student_id", "subject_code", "term", "academic_year", "assessment_type",
+            name="uq_assessment_student_subject_term",
+        ),
+        Index("ix_assessment_student_term", "student_id", "academic_year", "term"),
+    )
+
     @property
     def percentage(self) -> float:
         if not self.max_score:
@@ -195,6 +208,7 @@ class Attendance(TimestampMixin, db.Model):
 
     __table_args__ = (
         db.UniqueConstraint("student_id", "attendance_date", name="uq_student_attendance_date"),
+        Index("ix_attendance_student_term", "student_id", "academic_year", "term"),
     )
 
 
@@ -205,7 +219,7 @@ class FeeStructure(TimestampMixin, db.Model):
     name = db.Column(db.String(100), nullable=False)
     category = db.Column(db.String(50), nullable=False)
     class_level = db.Column(db.String(20), nullable=True)
-    amount = db.Column(db.Float, nullable=False)
+    amount = db.Column(Numeric(10, 2), nullable=False)
     term = db.Column(db.String(10), nullable=True)
     academic_year = db.Column(db.String(20), nullable=False)
     is_mandatory = db.Column(db.Boolean, default=True)
@@ -218,7 +232,7 @@ class FeePayment(TimestampMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     student_id = db.Column(db.Integer, db.ForeignKey("students.id"), nullable=False, index=True)
     fee_structure_id = db.Column(db.Integer, db.ForeignKey("fee_structures.id"), nullable=True)
-    amount_paid = db.Column(db.Float, nullable=False)
+    amount_paid = db.Column(Numeric(10, 2), nullable=False)
     payment_date = db.Column(db.Date, default=date.today)
     payment_method = db.Column(db.String(30), default="Cash")
     receipt_number = db.Column(db.String(30), unique=True, nullable=False)
@@ -229,3 +243,7 @@ class FeePayment(TimestampMixin, db.Model):
 
     student = db.relationship("Student", back_populates="fee_payments")
     fee_structure = db.relationship("FeeStructure")
+
+    __table_args__ = (
+        Index("ix_fee_payment_year_student", "academic_year", "student_id"),
+    )

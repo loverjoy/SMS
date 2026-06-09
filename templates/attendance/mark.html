@@ -43,6 +43,7 @@
 </div>
 
 <form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="date" value="{{ attendance_date }}">
   <div class="card">
     <div class="card-header d-flex justify-content-between">
