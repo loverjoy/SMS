@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local `wrangler dev` (never commit real values).
+SECRET_KEY=replace-with-a-long-random-secret
+DATABASE_URL=postgresql://user:password@host:5432/ghana_sms
+
+# Optional
+# REDIS_URL=redis://host:6379/0
+# SCHOOL_NAME=Accra Model Basic School
+# SCHOOL_MOTTO=Excellence Through Discipline
+# SCHOOL_ADDRESS=Accra, Greater Accra Region, Ghana
+# SCHOOL_PHONE=0302-123456

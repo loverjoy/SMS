@@ -1,0 +1,26 @@
+name = "ghana-sms"
+main = "src/index.ts"
+compatibility_date = "2025-06-05"
+compatibility_flags = ["nodejs_compat"]
+
+[[containers]]
+class_name = "GhanaSmsContainer"
+image = "./Dockerfile"
+max_instances = 3
+instance_type = "basic"
+
+[[durable_objects.bindings]]
+name = "GHANA_SMS"
+class_name = "GhanaSmsContainer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GhanaSmsContainer"]
+
+[vars]
+AUTO_MIGRATE = "true"
+SEED_DEMO_DATA = "false"
+SHOW_DEMO_CREDENTIALS = "false"
+
+[secrets]
+required = ["SECRET_KEY", "DATABASE_URL"]

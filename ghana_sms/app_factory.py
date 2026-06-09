@@ -13,8 +13,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def create_app(config_class=Config, init_db: bool = True) -> Flask:
-    if config_class is ProductionConfig:
-        ProductionConfig.validate()
+    if issubclass(config_class, ProductionConfig):
+        config_class.validate()
 
     app = Flask(
         __name__,
@@ -28,6 +28,10 @@ def create_app(config_class=Config, init_db: bool = True) -> Flask:
     login_manager.init_app(app)
     csrf.init_app(app)
     init_rate_limiter(app.config.get("REDIS_URL") or None)
+
+    if app.config.get("BEHIND_PROXY") or config_class.__name__ == "CloudflareConfig":
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
     @login_manager.user_loader
     def load_user(user_id):

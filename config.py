@@ -68,6 +68,19 @@ class ProductionConfig(Config):
             raise RuntimeError("SECRET_KEY environment variable must be set in production.")
         if Config.SECRET_KEY == "ghana-sms-dev-key-change-in-production":
             raise RuntimeError("Replace the default SECRET_KEY before running in production.")
+        if not os.environ.get("DATABASE_URL"):
+            raise RuntimeError(
+                "DATABASE_URL is required in production. "
+                "Use PostgreSQL (e.g. Neon, Supabase, or Cloudflare Hyperdrive)."
+            )
+
+
+class CloudflareConfig(ProductionConfig):
+    """Production config tuned for Cloudflare Containers (HTTPS proxy)."""
+
+    BEHIND_PROXY = True
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SAMESITE = "Lax"
 
 
 class TestConfig(Config):

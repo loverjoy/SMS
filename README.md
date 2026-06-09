@@ -217,6 +217,20 @@ export AUTO_MIGRATE=true
 
 Use `ProductionConfig` by passing it to `create_app(ProductionConfig)`.
 
+### Deploy to Cloudflare
+
+Run the Flask app on **Cloudflare Containers** (Gunicorn in Docker + Worker router). See **[docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md)** for full steps.
+
+Quick start (requires Docker, Workers Paid plan, and PostgreSQL):
+
+```bash
+npm install
+npx wrangler login
+npx wrangler secret put SECRET_KEY
+npx wrangler secret put DATABASE_URL
+npm run deploy
+```
+
 ## Configuration
 
 Environment variables (optional):
